@@ -1,0 +1,108 @@
+on-demand tunnels, C (.116, 10.200.5.63) and D (.152, 10.200.5.59), recorded 2026-12-02T07:05:56Z
+
+## 0. start state: no tunnel, only the generic responder connection is loaded
+dev-tanvi-1: SAs=0, loaded connections:
+any: IKEv2, reauthentication every 120s, no rekeying, dpd delay 10s
+dev-tanvi-2: SAs=0, loaded connections:
+any: IKEv2, reauthentication every 120s, no rekeying, dpd delay 10s
+
+## 1. C opens a tunnel to D (directory lookup, signed answer, strongSwan initiates)
+{"ts":"2026-12-02T07:05:59Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+5 packets transmitted, 5 received, 0% packet loss, time 1202ms
+rtt min/avg/max/mdev = 0.847/0.960/1.102/0.089 ms
+od-ep-d.t42.vpn.1dome: #20, ESTABLISHED, IKEv2, 00ad0f84b6cd6e60_i* d3f7699514ce3c99_r
+  local  'ep-c.t42.vpn.1dome' @ 10.200.5.63[4500]
+  remote 'ep-d.t42.vpn.1dome' @ 10.200.5.59[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+    in  c9ad5965,    320 bytes,     5 packets,     1s ago
+    out c70e4867,    320 bytes,     5 packets,     1s ago
+    local  10.200.5.63/32[icmp]
+    remote 10.200.5.59/32[icmp]
+
+## 1b. D side: it had nothing configured for C, its generic connection answered
+any: #20, ESTABLISHED, IKEv2, 00ad0f84b6cd6e60_i d3f7699514ce3c99_r*
+  local  'ep-d.t42.vpn.1dome' @ 10.200.5.59[4500]
+  remote 'ep-c.t42.vpn.1dome' @ 10.200.5.63[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+    in  c70e4867,    320 bytes,     5 packets,     1s ago
+    out c9ad5965,    320 bytes,     5 packets,     1s ago
+    local  10.200.5.59/32[icmp]
+    remote 10.200.5.63/32[icmp]
+
+## 1c. packets on the wire are ESP
+07:06:02.810142 IP 10.200.5.63 > 10.200.5.59: ESP(spi=0xc70e4867,seq=0x6), length 100
+07:06:02.811058 IP 10.200.5.59 > 10.200.5.63: ESP(spi=0xc9ad5965,seq=0x6), length 100
+07:06:03.210376 IP 10.200.5.63 > 10.200.5.59: ESP(spi=0xc70e4867,seq=0x7), length 100
+07:06:03.210998 IP 10.200.5.59 > 10.200.5.63: ESP(spi=0xc9ad5965,seq=0x7), length 100
+
+## 1d. policy check ran on both sides
+---- 2026-12-02T07:05:59+0000
+IKE_LOCAL_ID=ep-c.t42.vpn.1dome
+IKE_REMOTE_ID=ep-d.t42.vpn.1dome
+IKE_NAME=od-ep-d.t42.vpn.1dome
+result=accept (allowed by default)
+---- 2026-12-02T07:05:59+0000
+IKE_LOCAL_ID=ep-d.t42.vpn.1dome
+IKE_REMOTE_ID=ep-c.t42.vpn.1dome
+IKE_NAME=any
+result=accept (allowed by default)
+
+## 1e. opening a tunnel that is already up changes nothing
+{"ts":"2026-12-02T07:06:05Z","event":"already_open","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+
+## 2. refusals before strongSwan is touched
+{"ts":"2026-12-02T07:06:06Z","event":"failed","peer":"ep-zz.t42.vpn.1dome","error":"peer not found"}
+exit=1
+{"ts":"2026-12-02T07:06:07Z","event":"failed","peer":"ep-x.t99.vpn.1dome","error":"other tenant"}
+exit=1
+{"ts":"2026-12-02T07:06:07Z","event":"closed","conn":"od-ep-d.t42.vpn.1dome"}
+{"ts":"2026-12-02T07:06:08Z","event":"failed","peer":"ep-d.t42.vpn.1dome","error":"answer is not signed by the Control Plane"}
+exit=1
+SAs: 0
+
+## 3. reverse direction: D opens to C
+{"ts":"2026-12-02T07:06:09Z","event":"opened","peer":"ep-c.t42.vpn.1dome","addr":"10.200.5.63","conn":"od-ep-c.t42.vpn.1dome"}
+3 packets transmitted, 3 received, 0% packet loss, time 601ms
+od-ep-c.t42.vpn.1dome: #21, ESTABLISHED, IKEv2, 4e4117079e311f9b_i* 022e4593a4a74e70_r
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+
+## 4. deny published for ep-c -> ep-d while the tunnel is up
+published endpoint policy for ep-c, version 6 deny ep-c->ep-d
+{"ts":"2026-12-02T07:06:10Z","event":"closed","unique_id":"21","reason":"denied : rule: deny endpoint:ep-c.t42.vpn.1dome endpoint:ep-d.t42.vpn.1dome"}
+deny endpoint:ep-c.t42.vpn.1dome endpoint:ep-d.t42.vpn.1dome
+tunnels after the deny: C=0 D=0
+
+## 4b. new attempt from C (initiator side refuses)
+{"ts":"2026-12-02T07:06:38Z","event":"failed","peer":"ep-d.t42.vpn.1dome","error":"strongSwan: Command failed: establishing CHILD_SA 'od' failed"}
+exit=1
+IKE_LOCAL_ID=ep-c.t42.vpn.1dome
+IKE_REMOTE_ID=ep-d.t42.vpn.1dome
+IKE_NAME=od-ep-d.t42.vpn.1dome
+result=refuse (rule: deny endpoint:ep-c.t42.vpn.1dome endpoint:ep-d.t42.vpn.1dome)
+
+## 4c. new attempt from D (D allows, C refuses as responder)
+{"ts":"2026-12-02T07:06:39Z","event":"failed","peer":"ep-c.t42.vpn.1dome","error":"strongSwan: Command failed: establishing CHILD_SA 'od' failed"}
+exit=1
+---- 2026-12-02T07:06:39+0000
+IKE_LOCAL_ID=ep-c.t42.vpn.1dome
+IKE_REMOTE_ID=ep-d.t42.vpn.1dome
+IKE_NAME=od-ep-d.t42.vpn.1dome
+result=refuse (rule: deny endpoint:ep-c.t42.vpn.1dome endpoint:ep-d.t42.vpn.1dome)
+
+## 5. deny lifted, tunnel reopens
+published endpoint policy for ep-c, version 7 no rules
+rules left on C: 0
+{"ts":"2026-12-02T07:07:03Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+3 packets transmitted, 3 received, 0% packet loss, time 602ms
+od-ep-d.t42.vpn.1dome: #24, ESTABLISHED, IKEv2, 1a9906e985c3add6_i* 4d1adfc5dd3921e5_r
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+
+## 6. directory log (what the Control Plane saw)
+{"ts":"2026-12-02T07:06:05Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:06:06Z","event":"unknown","id":"ep-c.t42.vpn.1dome","peer":"ep-zz.t42.vpn.1dome"}
+{"ts":"2026-12-02T07:06:07Z","event":"refused","id":"ep-c.t42.vpn.1dome","peer":"ep-x.t99.vpn.1dome","why":"other tenant"}
+{"ts":"2026-12-02T07:06:08Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:06:09Z","event":"answered","id":"ep-d.t42.vpn.1dome","peer":"ep-c.t42.vpn.1dome","addr":"10.200.5.63"}
+{"ts":"2026-12-02T07:06:38Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:06:39Z","event":"answered","id":"ep-d.t42.vpn.1dome","peer":"ep-c.t42.vpn.1dome","addr":"10.200.5.63"}
+{"ts":"2026-12-02T07:07:03Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}

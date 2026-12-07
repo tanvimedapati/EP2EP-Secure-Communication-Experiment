@@ -1,0 +1,11 @@
+8 dev-b charon[22290]: 15[IKE] IKE_SA t1-b[362727] state change: CREATED => CONNECTING
+8 dev-b charon[22290]: 03[IKE] IKE_SA t1-b[362727] established between 10.200.6.159[ep-b.t42.vpn.1dome]...10.200.6.54[ep-a.t42.vpn.1dome]
+8 dev-b charon[22290]: 03[IKE] IKE_SA t1-b[362727] state change: CONNECTING => ESTABLISHED
+8 dev-b charon[22290]: 03[IKE] IKE_SA t1-b[362726] state change: ESTABLISHED => DELETING
+8 dev-b charon[22290]: 03[IKE] sending DELETE for IKE_SA t1-b[362726]
+8 dev-b charon[22290]: 04[IKE] IKE_SA t1-b[362726] state change: DELETING => DESTROYING
+8 dev-b charon[22290]: 06[IKE] IKE_SA t1-b[362728] established between 10.200.6.159[ep-b.t42.vpn.1dome]...10.200.6.54[ep-a.t42.vpn.1dome]
+8 dev-b charon[22290]: 06[IKE] IKE_SA t1-b[362728] state change: CONNECTING => ESTABLISHED
+0 dev-b charon[22290]: 11[IKE] IKE_SA t1-b[362727] state change: ESTABLISHED => DELETING
+0 dev-b charon[22290]: 11[IKE] sending DELETE for IKE_SA t1-b[362727]
+0 dev-b charon[22290]: 11[IKE] IKE_SA t1-b[362727] state change: DELETING => DESTROYING

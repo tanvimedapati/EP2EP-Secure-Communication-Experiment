@@ -1,0 +1,69 @@
+dynamic fail-closed, C (.116) and D (.152), recorded 2026-12-02T07:11:31Z
+
+## 0. clean start: tunnels closed, protected sets emptied (only the test nodes' own table is touched)
+{"ts":"2026-12-02T07:11:32Z","event":"closed","conn":"od-ep-d.t42.vpn.1dome"}
+{"ts":"2026-12-02T07:11:33Z","event":"closed","conn":"od-ep-c.t42.vpn.1dome"}
+dev-tanvi-1: SAs=0
+dev-tanvi-1 protected peers: none
+dev-tanvi-2: SAs=0
+dev-tanvi-2 protected peers: none
+
+## 1. before the peer is known, plain traffic is not blocked (stated limit: protection starts when a peer becomes known)
+3 packets transmitted, 3 received, 0% packet loss, time 607ms
+
+## 2. C opens to D. D never ran 'open'; its protection comes from the updown hook
+{"ts":"2026-12-02T07:11:38Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+dev-tanvi-1 protected peers: elements = { 10.200.5.59 }
+dev-tanvi-2 protected peers: elements = { 10.200.5.63 }
+3 packets transmitted, 3 received, 0% packet loss, time 602ms
+od-ep-d.t42.vpn.1dome: #27, ESTABLISHED, IKEv2, 4c1b4cd292e69077_i* 96b204ff5c5f057c_r
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+    in  cb67ab34,    192 bytes,     3 packets,     1s ago
+    out c53d493e,    192 bytes,     3 packets,     1s ago
+
+## 3. deny published: tunnel closes, then plain traffic is dropped in BOTH directions
+published endpoint policy for ep-c, version 8 deny
+tunnels: C=0 D=0
+C -> D plain:
+3 packets transmitted, 0 received, 100% packet loss, time 609ms
+D -> C plain:
+3 packets transmitted, 0 received, 100% packet loss, time 608ms
+dev-tanvi-1 fail-closed drops: output=packets 3 input=packets 0
+dev-tanvi-2 fail-closed drops: output=packets 3 input=packets 0
+
+## 4. deny lifted, tunnel reopens, traffic flows again
+published endpoint policy for ep-c, version 9 clean
+{"ts":"2026-12-02T07:12:37Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+3 packets transmitted, 3 received, 0% packet loss, time 601ms
+od-ep-d.t42.vpn.1dome: #28, ESTABLISHED, IKEv2, 6760e6190cd2d754_i* 15ebf415e4e9d608_r
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+
+## 5. strongSwan stops on C: nothing may flow unscrambled (short outage, then restore)
+C -> D plain:
+3 packets transmitted, 0 received, 100% packet loss, time 608ms
+D -> C plain:
+3 packets transmitted, 0 received, 100% packet loss, time 612ms
+services: active active active active
+
+## 6. strongSwan is back: the connector re-asserts the connection and the tunnel returns
+{"ts":"2026-12-02T07:12:55Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+3 packets transmitted, 3 received, 0% packet loss, time 601ms
+od-ep-d.t42.vpn.1dome: #1, ESTABLISHED, IKEv2, b8ce07a6fb70747e_i* 669d282e9578c459_r
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+dev-tanvi-1 fail-closed drops: output=packets 6 input=packets 0
+dev-tanvi-2 fail-closed drops: output=packets 6 input=packets 0
+
+## 7. input side: plain traffic from a peer that is NOT protecting itself is dropped by the receiver
+{"ts":"2026-12-02T07:13:11Z","event":"closed","conn":"od-ep-d.t42.vpn.1dome"}
+{"ts":"2026-12-02T07:13:12Z","event":"closed","conn":"od-ep-c.t42.vpn.1dome"}
+D protected peers emptied (test only):  none
+C input drops before: packets 0
+D -> C plain (D lets it out, C must drop it):
+3 packets transmitted, 0 received, 100% packet loss, time 608ms
+C input drops after:  packets 3 
+		ip saddr @peers meta l4proto icmp meta ipsec missing counter packets 3 bytes 252 drop comment "fail-closed"
+
+restore: C opens to D again (updown re-protects D's side)
+{"ts":"2026-12-02T07:13:17Z","event":"opened","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","conn":"od-ep-d.t42.vpn.1dome"}
+3 packets transmitted, 3 received, 0% packet loss, time 602ms
+D protected peers: elements = { 10.200.5.63 }

@@ -1,0 +1,13 @@
+[Unit]
+Description=1DOME directory (Endpoint Manager stand-in)
+After=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/ondemand
+ExecStart=/usr/bin/python3 directory.py --dir @DIR@ --sign-key @DIR@/policy-sign.key --port @DIRECTORY_PORT@ --tls-cert @DIR@/signer-tls.crt --tls-key @DIR@/signer-tls.key --policy-dir @DIR@/dir-policy --policy-pubkey @DIR@/policy-sign.pub --state-file @DIR@/directory-state.json
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

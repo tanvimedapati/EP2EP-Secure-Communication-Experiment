@@ -1,0 +1,13 @@
+[Unit]
+Description=1DOME strongSwan 6.1.0 swanctl over /usr/sbin/swanctl (bind mount)
+RequiresMountsFor=/opt/ss-master/sbin
+Before=strongswan.service
+
+[Mount]
+What=/opt/ss-master/sbin/swanctl
+Where=/usr/sbin/swanctl
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

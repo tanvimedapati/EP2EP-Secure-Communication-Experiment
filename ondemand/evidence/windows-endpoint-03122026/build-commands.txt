@@ -1,0 +1,32 @@
+Windows build of strongSwan 6.1.0, cross compiled on the Linux control VM (03/12/2026)
+
+Toolchain : mingw-w64 (x86_64-w64-mingw32-gcc 13-win32) from apt
+OpenSSL   : 3.3.2 cross built for mingw64, installed under a private sysroot
+Source    : the strongSwan 6.1.0 release tarball, which contains src/charon-svc and the kernel-wfp, kernel-iph and socket-win plugins
+
+OpenSSL
+./Configure mingw64 --cross-compile-prefix=x86_64-w64-mingw32- --prefix=$HOME/win-build/sysroot no-tests
+make build_sw ; make install_sw
+
+First strongSwan configure failed at build time:
+plugins/plugin_loader.c:50: error: Neither dynamic linking nor static plugin constructors are supported!
+Cause: Windows has no dladdr(); configure.ac enables static plugin constructors only for monolithic static builds.
+
+strongSwan
+CPPFLAGS=-I$HOME/win-build/sysroot/include LDFLAGS=-L$HOME/win-build/sysroot/lib64 ./configure --host=x86_64-w64-mingw32 --prefix=$HOME/win-build/out --disable-defaults --enable-monolithic --enable-static --disable-shared --enable-svc --enable-ikev2 --enable-swanctl --enable-vici --enable-kernel-wfp --enable-kernel-iph --enable-socket-win --enable-openssl --enable-ml --enable-aes --enable-gcm --enable-hmac --enable-sha1 --enable-sha2 --enable-kdf --enable-nonce --enable-drbg --enable-x509 --enable-pem --enable-pkcs1 --enable-pkcs8 --enable-pubkey --enable-constraints
+make ; make install
+
+Result
+bin/charon-svc.exe 15,244,876 bytes
+sbin/swanctl.exe    6,519,839 bytes
+Imported DLLs: system libraries and libcrypto-3-x64.dll only
+
+Run
+STRONGSWAN_CONF and SWANCTL_DIR override the compiled-in Unix paths (library.c, swanctl.c).
+vici listens on tcp://127.0.0.1:4502 on Windows (vici_dispatcher.h).
+charon-svc.exe runs in a console when it is not started by the service manager (charon-svc.c).
+The Windows IKEEXT service holds UDP 500 and 4500 and was stopped for the test, then started again.
+
+Certificate
+Issued directly with the CA key, not through the signer: ECDSA P-384, SHA-384, subject C=IN O=1DOME Lab CN=ep-w.t42.vpn.1dome,
+SAN DNS ep-w.t42.vpn.1dome, EKU serverAuth and clientAuth, 1 day. No token was added, so the alert checker was not affected.

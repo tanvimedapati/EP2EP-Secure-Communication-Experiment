@@ -1,0 +1,19 @@
+{
+  "tenant_id": "t42",
+  "endpoint_id": "ep-a.t42.vpn.1dome",
+  "policy_version": 3,
+  "rules": [],
+  "groups": {
+    "ep-a.t42.vpn.1dome": [
+      "CORP-IT"
+    ],
+    "ep-b.t42.vpn.1dome": [
+      "SCADA"
+    ]
+  },
+  "signature": {
+    "alg": "ECDSA-P384",
+    "key_id": "cp-policy-test",
+    "value": "b64:MGYCMQCJZcX1UK2ASZi18EKgUg7brO4Yg0zzsfMEjb6E9P6+R5ZU0K7f3f2FhyBD6zjf1j4CMQCu5YHwzORuFuwZ7paPrKY5xYVLyg9eOHVRyV5+xRybEUdrBK1clAkVuuKtD8N/d88="
+  }
+}

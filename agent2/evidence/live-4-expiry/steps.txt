@@ -1,0 +1,6 @@
+renewal program stopped on dev-a at 04:50:46; certificate ends 04:53:19
+initiate at 04:54:32
+initiate completed successfully
+2 packets transmitted, 2 received, 0% packet loss, time 1052ms
+rtt min/avg/max/mdev = 0.771/0.800/0.829/0.029 ms
+last ping reply 04:53:28, agent closed tunnel 04:53:29, certificate ended 04:53:19

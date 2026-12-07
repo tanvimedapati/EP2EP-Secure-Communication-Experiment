@@ -1,0 +1,33 @@
+@startuml
+title Many peers per endpoint : how the 50-peer test was built on one VM
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+package "Control VM (172.16.6.43)" as CP #FEF3C7 {
+  rectangle "Lab certificate signer\n(own tokens)" as SIG #FDE68A
+  rectangle "Lab directory\n(own tokens)" as DIR #FDE68A
+}
+package "VM C (.116)" as C #F8FAFC {
+  package "Main network space\n50 identities ep-p1 ... ep-p50,\neach with its own address and certificate" as FL #DBEAFE {
+    rectangle "strongSwan (fleet)\n50 connections made on demand" as FS #D1FAE5
+    rectangle "Connector\nfirewall list, fail-closed" as CON #DBEAFE
+    rectangle "Agent\n(duplicates per identity pair)" as AG #DBEAFE
+  }
+  package "Separate network space od-hub\naddress 198.18.9.1" as HB #FEE2E2 {
+    rectangle "strongSwan (hub)\none generic responder\nno per-peer set-up" as HS #D1FAE5
+  }
+}
+CON -up-> DIR : look up the hub, signed answer
+CON -up-> SIG : certificates (1 hour)
+FS <-right-> HS : 50 tunnels over a local virtual link\n(IKEv2 + ESP, ML-KEM-768)
+CON -down-> FS : load and initiate
+AG -down-> FS : close denied or duplicate
+note bottom of HB : why a separate space: the lab network\ndrops packets from addresses it does not own,\nso the tunnels had to stay inside one VM
+@enduml

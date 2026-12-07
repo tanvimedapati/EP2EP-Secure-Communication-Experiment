@@ -1,0 +1,33 @@
+@startuml
+title Fail-closed rule for known peers (own firewall table)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+start
+:Packet to or from a known peer;
+if (Key exchange (UDP 500 / 4500) or ESP ?) then (yes)
+  :accept;
+  stop
+else (no)
+endif
+if (Inside an IPsec tunnel ?) then (yes)
+  :accept;
+  stop
+else (no)
+  #FECACA:drop and count;
+  stop
+endif
+note right
+  A peer becomes "known" when
+  - the connector opens a tunnel to it, or
+  - the responder accepts a tunnel from it (updown hook).
+  Before that, plain traffic is not blocked.
+end note
+@enduml

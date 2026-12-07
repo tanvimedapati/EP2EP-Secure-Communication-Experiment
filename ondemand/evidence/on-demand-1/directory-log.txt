@@ -1,0 +1,13 @@
+directory service log (Control Plane side)
+{"ts":"2026-12-02T07:06:07Z","event":"refused","id":"ep-c.t42.vpn.1dome","peer":"ep-x.t99.vpn.1dome","why":"other tenant"}
+{"ts":"2026-12-02T07:06:08Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:06:09Z","event":"answered","id":"ep-d.t42.vpn.1dome","peer":"ep-c.t42.vpn.1dome","addr":"10.200.5.63"}
+{"ts":"2026-12-02T07:06:16Z","event":"registered","id":"ep-c.t42.vpn.1dome","addr":"10.200.5.63","source":"172.16.6.116"}
+{"ts":"2026-12-02T07:06:20Z","event":"registered","id":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","source":"172.16.6.152"}
+{"ts":"2026-12-02T07:06:38Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:06:39Z","event":"answered","id":"ep-d.t42.vpn.1dome","peer":"ep-c.t42.vpn.1dome","addr":"10.200.5.63"}
+{"ts":"2026-12-02T07:06:46Z","event":"registered","id":"ep-c.t42.vpn.1dome","addr":"10.200.5.63","source":"172.16.6.116"}
+{"ts":"2026-12-02T07:06:50Z","event":"registered","id":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","source":"172.16.6.152"}
+{"ts":"2026-12-02T07:07:03Z","event":"answered","id":"ep-c.t42.vpn.1dome","peer":"ep-d.t42.vpn.1dome","addr":"10.200.5.59"}
+{"ts":"2026-12-02T07:07:16Z","event":"registered","id":"ep-c.t42.vpn.1dome","addr":"10.200.5.63","source":"172.16.6.116"}
+{"ts":"2026-12-02T07:07:20Z","event":"registered","id":"ep-d.t42.vpn.1dome","addr":"10.200.5.59","source":"172.16.6.152"}

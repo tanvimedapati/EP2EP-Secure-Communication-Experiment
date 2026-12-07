@@ -1,0 +1,42 @@
+policy across the four machines, recorded 2026-12-02T08:06:35Z
+
+## P1 : a rule on dev-tanvi-1 (the responder) denies dev-a while their tunnel is open
+  dev-a -> dev-tanvi-1: up, pings 2/2
+  published rule at 08:06:50; tunnel closed on both ends after 5 s
+  dev-a -> dev-tanvi-1: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  dev-tanvi-1 -> dev-a: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  other pairs are not affected:
+  dev-a -> dev-tanvi-2: up, pings 2/2
+  dev-b -> dev-tanvi-1: up, pings 2/2
+  rule lifted:
+  dev-a -> dev-tanvi-1: up, pings 2/2
+
+## P2 : a rule on dev-a (the side that did not open it) denies dev-tanvi-2
+  dev-tanvi-2 -> dev-a: up, pings 2/2
+  published rule at 08:07:33; tunnel closed on both ends after 6 s
+  dev-tanvi-2 -> dev-a: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  dev-a -> dev-tanvi-2: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  rule lifted:
+  dev-tanvi-2 -> dev-a: up, pings 2/2
+
+## P3 : a group rule (CORP-IT may not reach SCADA) between strangers: dev-a is CORP-IT, dev-tanvi-2 is SCADA
+  dev-a -> dev-tanvi-2: up, pings 2/2
+  dev-a -> dev-tanvi-1: up, pings 2/2
+  published rule at 08:08:15; a-d tunnel closed after 8 s; a-c still up: 1 session
+  dev-a -> dev-tanvi-2: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  rule lifted:
+  dev-a -> dev-tanvi-2: up, pings 2/2
+
+## P4 : the Control Plane denies dev-tanvi-1 for the whole tenant
+  dev-a -> dev-tanvi-1: up, pings 2/2
+  dev-b -> dev-tanvi-1: up, pings 2/2
+  dev-tanvi-2 -> dev-tanvi-1: up, pings 2/2
+  dev-a -> dev-tanvi-2: up, pings 2/2
+  published tenant deny at 08:09:03; all tunnels of dev-tanvi-1 closed after 13 s; a-d still up: 1 session
+  dev-a -> dev-tanvi-1: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  dev-tanvi-2 -> dev-tanvi-1: REFUSED (strongSwan: Command failed: establishing CHILD_SA 'od' failed)
+  deny lifted:
+  dev-a -> dev-tanvi-1: up, pings 2/2
+  dev-b -> dev-tanvi-1: up, pings 2/2
+
+restoring the original endpoint files (same content, higher versions)

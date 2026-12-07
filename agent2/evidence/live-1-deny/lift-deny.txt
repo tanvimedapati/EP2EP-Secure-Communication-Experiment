@@ -1,0 +1,13 @@
+published tenant v3 at 04:46:16
+initiate at 04:46:31
+[ENC] parsed IKE_SA_INIT response 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) CERTREQ N(FRAG_SUP) N(HASH_ALG) N(CHDLESS_SUP) N(IKE_INT_SUP) N(MULT_AUTH) ]
+[ENC] generating IKE_AUTH request 2 [ IDi CERT N(INIT_CONTACT) CERTREQ IDr AUTH N(USE_TRANSP) SA TSi TSr N(MOBIKE_SUP) N(NO_ADD_ADDR) N(MULT_AUTH) N(EAP_ONLY) N(MSG_ID_SYN_SUP) ]
+[ENC] parsed IKE_AUTH response 2 [ IDr CERT AUTH N(USE_TRANSP) SA TSi TSr N(MOBIKE_SUP) N(NO_ADD_ADDR) ]
+[IKE] IKE_SA t1-b[362702] established between 10.200.6.159[ep-b.t42.vpn.1dome]...10.200.6.54[ep-a.t42.vpn.1dome]
+[IKE] CHILD_SA t1{271152} established with SPIs cf1dbc7a_i c11ebff8_o and TS 10.200.6.159/32 === 10.200.6.54/32
+initiate completed successfully
+--- 10.200.6.54 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.714/0.957/1.267/0.230 ms
+t1-b: #362973, ESTABLISHED, IKEv2, b410db112629e97a_i 734a589108fffd4d_r*
+  local  'ep-a.t42.vpn.1dome' @ 10.200.6.54[4500]

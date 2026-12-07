@@ -1,0 +1,12 @@
+four-way matrix, recorded 2026-12-02T07:57:23Z
+each line: a stranger opens a tunnel to another from nothing (directory lookup, IKEv2, policy on both ends), pings 3 times, and both ends show the ESP packets
+dev-a        -> dev-tanvi-1  opened via 172.16.6.116  in 1.06s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-a        opened via 172.16.6.132  in 1.07s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-a        -> dev-tanvi-2  opened via 172.16.6.152  in 1.02s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-a        opened via 172.16.6.132  in 1.14s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-b        -> dev-tanvi-1  opened via 172.16.6.116  in 1.08s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-b        opened via 172.16.6.109  in 1.08s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-b        -> dev-tanvi-2  opened via 172.16.6.152  in 1.07s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-b        opened via 172.16.6.109  in 1.09s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-tanvi-2  opened via 10.200.5.59   in 1.11s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-tanvi-1  opened via 10.200.5.63   in 1.06s | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out

@@ -1,0 +1,6 @@
+{"ts":"2026-12-02T07:04:26Z","event":"error","error":"endpoint file: version 3 is older than 4"}
+{"ts":"2026-12-02T07:04:30Z","event":"error","error":"endpoint file: version 3 is older than 4"}
+{"ts":"2026-12-02T07:04:38Z","event":"error","error":"endpoint file: version 3 is older than 4"}
+{"ts":"2026-12-02T07:04:49Z","event":"closed","unique_id":"18","reason":"duplicate session for ep-d.t42.vpn.1dome"}
+{"ts":"2026-12-02T07:04:49Z","event":"error","error":"endpoint file: version 3 is older than 4"}
+{"ts":"2026-12-02T07:06:10Z","event":"closed","unique_id":"21","reason":"denied : rule: deny endpoint:ep-c.t42.vpn.1dome endpoint:ep-d.t42.vpn.1dome"}

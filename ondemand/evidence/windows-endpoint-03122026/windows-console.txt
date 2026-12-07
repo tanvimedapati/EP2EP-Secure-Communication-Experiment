@@ -1,0 +1,72 @@
+Windows endpoint test, 03/12/2026
+Console output copied by the operator from the Windows machine.
+
+Host    : WL-MS-778, user veltris
+uname -a: MINGW64_NT-10.0-26300 WL-MS-778 3.6.10-5a1665c8.x86_64 2026-09-28 10:40 UTC x86_64 Msys
+Folder  : C:\Users\veltris\t42win\pkg (bin\charon-svc.exe, bin\swanctl.exe, bin\libcrypto-3-x64.dll, etc\, swanctl\)
+Machine : Windows 11 build 26300 (product name reads Windows 10 Pro), administrator
+Engine  : strongSwan 6.1.0 charon-svc.exe and swanctl.exe, MinGW cross build, run in a console, Windows IKEEXT stopped for the test
+Identity: ep-w.t42.vpn.1dome, ECDSA P-384 certificate from the T42 VPN CA, valid 1 day
+Peer    : ep-a.t42.vpn.1dome (dev-a), reached at 172.16.6.132 through the OpenVPN adapter
+Address : the machine holds 10.7.0.94 on the OpenVPN adapter; dev-a sees it as 10.9.8.10
+
+1. Native Windows IKEv2 client against dev-a (probe, 03/12/2026 04:51)
+rasdial: Policy match error
+dev-a charon: received proposals unacceptable, IKE_SA_INIT response N(NO_PROP)
+
+2. First attempt, local address wrongly set to 10.9.8.10
+[IKE] initiating IKE_SA w[1] to 172.16.6.132
+[NET] sending packet: from 10.9.8.10[500] to 172.16.6.132[500] (312 bytes)
+[IKE] retransmit 1 of request with message ID 0
+[IKE] retransmit 2 of request with message ID 0
+[IKE] retransmit 3 of request with message ID 0
+[IKE] retransmit 4 of request with message ID 0
+[IKE] giving up after 5 retransmits
+[IKE] establishing IKE_SA failed, peer not responding
+dev-a capture: no packet from 10.9.8.10 in that window
+
+Route check:
+Find-NetRoute 172.16.6.132 : InterfaceAlias OpenVPN TAP-Windows6, IPAddress 10.7.0.94, NextHop 10.7.0.1
+Plain UDP packet from a normal program reached dev-a: 10.9.8.10.59447 > 10.200.6.54.500
+
+3. Second attempt, local address 10.7.0.94
+[IKE] CHILD_SA od{1} established with SPIs c969551a_i c58ff4a9_o and TS 10.7.0.94/32[icmp] === 172.16.6.132/32[icmp]
+initiate completed successfully
+
+swanctl --list-sas
+w: #1, ESTABLISHED, IKEv2, 33cefbaa66389e12_i* 9e61637fd41b341c_r
+  local  'ep-w.t42.vpn.1dome' @ 10.7.0.94[4500]
+  remote 'ep-a.t42.vpn.1dome' @ 172.16.6.132[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+  established 6s ago, rekeying in 14353s
+  od: #1, reqid 1, INSTALLED, TRANSPORT-in-UDP, ESP:AES_GCM_16-256
+    in  c969551a,      0 bytes,     0 packets
+    out c58ff4a9,      0 bytes,     0 packets
+    local  10.7.0.94/32[icmp]
+    remote 172.16.6.132/32[icmp]
+
+ping -n 4 172.16.6.132 : Request timed out x4, 100% loss
+
+The zero counters on Windows are expected: the kernel-wfp plugin returns NOT_SUPPORTED for per-SA statistics
+(source: src/libcharon/plugins/kernel_wfp/kernel_wfp_ipsec.c, comment above query_sa).
+
+dev-a at 05:29:09 for the same SA:
+  remote 'ep-w.t42.vpn.1dome' @ 10.9.8.10[4500]
+  AES_GCM_16-256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+  any: INSTALLED, TRANSPORT-in-UDP, ESP:AES_GCM_16-256
+  in  c58ff4a9, 160 bytes, 4 packets
+  out c969551a, 160 bytes, 4 packets
+SPIs mirror those on Windows. dev-a log: selected proposal IKE:AES_GCM_16_256/PRF_HMAC_SHA2_384/ECP_384/KE1_ML_KEM_768
+
+4. Later attempt in the same daemon run
+[IKE] IKE_SA w[6] established between 10.7.0.94[ep-w.t42.vpn.1dome]...172.16.6.132[ep-a.t42.vpn.1dome]
+[CFG] selected proposal: ESP:AES_GCM_16_256/NO_EXT_SEQ
+[KNL] setting WFP SA SPI failed: 0x80320035
+[IKE] unable to install IPsec policies (SPD) in kernel
+[IKE] failed to establish CHILD_SA, keeping IKE_SA
+0x80320035 is FWP_E_INVALID_PARAMETER (winerror.h), returned by IPsecSaContextSetSpi0.
+dev-a log 05:41:28: CHILD_SA any{709} established, then closed in the same second with 0 bytes.
+
+Open
+- Return traffic was not delivered on Windows; the cause is not established. A packet capture on Windows (pktmon) did not produce a file.
+- dev-a reauthenticated the ep-w session every 2 minutes (reauth_time = 2m on the generic responder): 05:30, 05:32, 05:33, 05:35, 05:37, 05:41.

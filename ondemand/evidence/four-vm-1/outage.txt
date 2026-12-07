@@ -1,0 +1,38 @@
+Control Plane outage across the four machines, recorded 2026-12-02T08:10:47Z
+certificates here live 6 minutes, so the longest wait is about 6 minutes
+
+## before : four tunnels between strangers, plus the fixed dev-a to dev-b tunnel
+  dev-a -> dev-tanvi-1: up, pings 2/2
+  dev-b -> dev-tanvi-2: up, pings 2/2
+  dev-tanvi-1 -> dev-tanvi-2: up, pings 2/2
+  dev-a -> dev-tanvi-2: up, pings 2/2
+  fixed tunnel dev-a to dev-b: 1 session
+
+## the Control Plane stops (signer, load balancer, both EPMs, directory)
+  stopped at 08:11:11
+  after 20 s, tunnels still up:
+    dev-a - dev-tanvi-1: 1 session
+    dev-b - dev-tanvi-2: 1 session
+    dev-tanvi-1 - dev-tanvi-2: 1 session
+    dev-a - dev-tanvi-2: 1 session
+  a new tunnel is asked for while the directory is down:
+  dev-b -> dev-tanvi-1: REFUSED (<urlopen error [Errno 111] Connection refused>)
+  agent on dev-a, last events: {"ts":"2026-12-02T08:11:27Z","event":"error","error":"report: <urlopen error [Errno 111] Connection refused>"} {"ts":"2026-12-02T08:11:27Z","event":"cycle","tenant_version":33,"endpoint_version":16,"closed":0,"errors":2} 
+
+## waiting for certificates to run out (checking every 10 s)
+  dev-a - dev-tanvi-1 closed after 147 s
+  dev-tanvi-1 - dev-tanvi-2 closed after 150 s
+  dev-b - dev-tanvi-2 closed after 162 s
+  dev-a - dev-tanvi-2 closed after 163 s
+
+## fail-closed while the Control Plane is down
+  plain ping from dev-a to dev-tanvi-1, answered: 0 of 3
+  dev-a firewall drops before: packets 0, after: packets 3
+
+## the Control Plane returns
+  started at 08:14:00
+  dev-a -> dev-tanvi-1: dev-a -> dev-tanvi-1: up, pings 2/2 (after 14 s)
+  dev-b -> dev-tanvi-2: dev-b -> dev-tanvi-2: up, pings 2/2 (after 17 s)
+  dev-tanvi-1 -> dev-tanvi-2: dev-tanvi-1 -> dev-tanvi-2: up, pings 2/2 (after 20 s)
+  dev-a -> dev-tanvi-2: dev-a -> dev-tanvi-2: up, pings 2/2 (after 23 s)
+  agent errors since restart: dev-a 2, dev-tanvi-1 2 of 3 clean cycles

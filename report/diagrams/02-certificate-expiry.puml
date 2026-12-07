@@ -1,0 +1,25 @@
+@startuml
+title What happened when a certificate expired and could not be renewed
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam NoteBackgroundColor #FEF3C7
+skinparam NoteBorderColor #92400E
+skinparam ParticipantBackgroundColor #E5E7EB
+
+participant "Signer" as S
+participant "Endpoint\ncertificate" as C
+participant "Tunnel" as T
+
+== 12:39:50 ==
+S -> S : stopped
+note over C : Endpoints cannot renew.\nThey retry every 10 seconds.
+== 12:44:30 ==
+C -> C : certificate expires
+note over T #FFF7ED : Tunnel keeps carrying traffic.\nIt is checked only at the next re-authentication.
+== 12:46:14 ==
+T -> T : re-authentication refused by both sides
+== 12:46:25 ==
+T -> T : last reply. Tunnel removed.
+note over T : Later traffic is dropped by the\nfail-closed rule. Nothing is sent unprotected.
+@enduml

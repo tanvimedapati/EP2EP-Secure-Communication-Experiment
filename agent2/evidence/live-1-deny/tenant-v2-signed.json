@@ -1,0 +1,18 @@
+{
+  "tenant_id": "t42",
+  "scope": "tenant",
+  "policy_version": 2,
+  "default_action": "allow",
+  "denied_peers": [
+    {
+      "endpoint_id": "ep-b",
+      "ike_identity": "ep-b.t42.vpn.1dome",
+      "until": 1796103813
+    }
+  ],
+  "signature": {
+    "alg": "ECDSA-P384",
+    "key_id": "cp-policy-test",
+    "value": "b64:MGQCMHimEbEN8AYlUfRom/Fdt6u6CH/lLS3sF1cA4O9aLK7KixcWPYp6IkLG0oYMU3TmwgIwfI38n2NNXbpC2QFh8uFTNFEid2gsMsw89UHGSJEVbW1zqX5ONtIn2ryedTqGqB77"
+  }
+}

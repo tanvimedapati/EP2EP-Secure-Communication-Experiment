@@ -1,0 +1,26 @@
+@startuml
+title Proposed next step : a stand-in EPM and an agent that applies policy
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam ParticipantBackgroundColor #E5E7EB
+
+participant "Admin" as AD
+participant "Stand-in EPM\n(control VM)" as EPM #FDE68A
+participant "Agent\n(on each endpoint)" as AG #DBEAFE
+participant "strongSwan" as SS #D1FAE5
+
+AD -> EPM : change policy (for example deny a group)
+EPM -> EPM : sign the policy file, raise the version
+loop every 60 seconds
+  AG -> EPM : GET policy (If-None-Match)
+  EPM --> AG : new signed file, or 304 Not Modified
+end
+AG -> AG : check the signature
+AG -> AG : write the deny list, rules and groups
+AG -> SS : close tunnels that are now denied
+AG -> SS : keep one tunnel per pair
+AG -> EPM : POST event "closed by policy"
+@enduml

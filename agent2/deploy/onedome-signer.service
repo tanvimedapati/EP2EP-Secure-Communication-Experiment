@@ -1,0 +1,18 @@
+[Unit]
+Description=1DOME stand-in certificate signer (PoC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/strongswan-lab-results/doc-model-test/lifecycle
+ExecStart=/usr/bin/python3 signer.py --dir /home/ubuntu/vpnca --port 8443 --lifetime-s 360 --tls-cert /home/ubuntu/vpnca/signer-tls.crt --tls-key /home/ubuntu/vpnca/signer-tls.key
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+StandardOutput=append:/home/ubuntu/vpnca/signer.log
+StandardError=append:/home/ubuntu/vpnca/signer.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+long-distance link emulated between dev-a and dev-tanvi-1, recorded 2026-12-02T08:23:03Z
+added on dev-a only, only for traffic to dev-tanvi-1 (140 ms delay, 10 ms jitter), removed at the end
+no delay (baseline)                opened 10 of 10 | ping round trip 1.138 ms | open time: min 0.95 s, median 1.05 s, max 1.11 s
+140 ms delay                       opened 10 of 10 | ping round trip 142.531 ms | open time: min 1.53 s, median 1.64 s, max 1.69 s
+140 ms delay and 1% loss           opened 10 of 10 | ping round trip 141.837 ms | open time: min 1.60 s, median 1.66 s, max 3.65 s
+traffic shaping on dev-a after the test: qdisc fq_codel 8002: root refcnt 2 limit

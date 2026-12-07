@@ -1,0 +1,14 @@
+Control Plane stand-ins stopped (signer, EPM pool, balancer) at 05:20:43
+Control Plane stand-ins started again at 05:24:24
+== dev-a
+{"ts":"2026-12-01T05:24:31Z","event":"cert_installed","id":"ep-a.t42.vpn.1dome","not_after":"2026-12-01T05:30:30Z","fingerprint":"04f59afc807f6c11"}
+notBefore=Dec  1 05:24:00 2026 GMT notAfter=Dec  1 05:30:30 2026 GMT 
+{"ts":"2026-12-01T05:24:31Z","event":"cycle","tenant_version":5,"endpoint_version":3,"closed":0,"errors":0}
+== dev-b
+{"ts":"2026-12-01T05:24:28Z","event":"cert_installed","id":"ep-b.t42.vpn.1dome","not_after":"2026-12-01T05:30:27Z","fingerprint":"c20bfe5a6f8d0b9d"}
+notBefore=Dec  1 05:23:57 2026 GMT notAfter=Dec  1 05:30:27 2026 GMT 
+{"ts":"2026-12-01T05:24:37Z","event":"cycle","tenant_version":5,"endpoint_version":1,"closed":0,"errors":0}
+initiate (by hand) at 05:24:39
+initiate completed successfully
+2 packets transmitted, 2 received, 0% packet loss, time 1016ms
+rtt min/avg/max/mdev = 0.664/0.801/0.938/0.137 ms

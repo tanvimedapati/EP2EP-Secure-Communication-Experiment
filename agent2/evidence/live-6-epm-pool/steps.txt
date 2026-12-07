@@ -1,0 +1,27 @@
+start 2026-12-01T05:15:33Z
+t1-b: #362991, ESTABLISHED, IKEv2, a022b12f08d02e65_i eddc97
+errors since start on 172.16.6.132: 0
+errors since start on 172.16.6.109: 0
+stopped EPM instance 8446 at 05:15:36
+errors on 172.16.6.132 after 25 s with one EPM down: 0
+errors on 172.16.6.109 after 25 s with one EPM down: 0
+{"ts":"2026-12-01T05:15:47Z","event":"backend_down","backend":"127.0.0.1:8446"}
+{"ts":"2026-12-01T05:15:57Z","event":"backend_down","backend":"127.0.0.1:8446"}
+published tenant v4 (deny ep-b) while EPM 8446 is down, at 05:16:02
+{"ts":"2026-12-01T05:15:38Z","event":"cycle","tenant_version":3,"endpoint_version":3,"closed":0,"errors":0}
+{"ts":"2026-12-01T05:15:49Z","event":"cycle","tenant_version":3,"endpoint_version":3,"closed":0,"errors":0}
+{"ts":"2026-12-01T05:15:59Z","event":"cycle","tenant_version":3,"endpoint_version":3,"closed":0,"errors":0}
+{"ts":"2026-12-01T05:16:09Z","event":"closed","unique_id":"362991","reason":"denied : tenant deny list"}
+{"ts":"2026-12-01T05:16:09Z","event":"cycle","tenant_version":4,"endpoint_version":3,"closed":1,"errors":0}
+sessions left on dev-a: 0
+published tenant v5 (deny lifted) at 05:16:27
+restarted EPM instance 8446 at 05:16:27
+stopped EPM instance 8447 at 05:16:41
+errors on 172.16.6.132 since the start of the test: 0
+{"ts":"2026-12-01T05:17:00Z","event":"cycle","tenant_version":5,"endpoint_version":3,"closed":0,"errors":0}
+errors on 172.16.6.109 since the start of the test: 0
+{"ts":"2026-12-01T05:17:09Z","event":"cycle","tenant_version":5,"endpoint_version":1,"closed":0,"errors":0}
+initiate at 05:17:12
+initiate completed successfully
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.878/1.058/1.239/0.180 ms

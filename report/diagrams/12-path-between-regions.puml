@@ -1,0 +1,43 @@
+@startuml
+title How two endpoints in different regions reach each other
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam ActivityBackgroundColor #DBEAFE
+skinparam ActivityBorderColor #334155
+skinparam NoteBackgroundColor #FFFBEB
+skinparam NoteBorderColor #B45309
+
+start
+:Endpoint A needs a tunnel to endpoint B;
+:Directory lookup for B\n(answer signed by the Control Plane:\nclaimed address and seen address);
+if (Is B's claimed address in A's /24?) then (yes)
+  #D1FAE5:IKEv2 to B's claimed address\n(shown in our lab);
+else (no)
+  if (Is B reachable at its seen address?) then (yes)
+    #D1FAE5:IKEv2 to B's seen address, NAT-T on UDP 4500\n(shown in our lab, behind 1:1 NAT);
+  else (no : both are hidden)
+    #E5E7EB:ESP forwarded by a relay\nthat cannot decrypt it\n(in the design, NOT shown in our lab);
+  endif
+endif
+:Both endpoints evaluate the signed policy;
+if (Allowed ?) then (yes)
+  #D1FAE5:IKE SA and ESP child SA established;
+  :Policy changes later ?;
+  if (Now denied ?) then (yes)
+    #FECACA:Agent terminates the SA within 5 to 14 s;
+  else (no)
+    :Tunnel stays up;
+  endif
+else (no)
+  #FECACA:IKE_AUTH refused (ext-auth);
+endif
+stop
+legend right
+  green = shown in our lab
+  grey = in the design, not shown
+  red = the tunnel is closed or refused
+endlegend
+@enduml

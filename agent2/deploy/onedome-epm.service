@@ -1,0 +1,18 @@
+[Unit]
+Description=1DOME stand-in EPM (PoC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/strongswan-lab-results/doc-model-test/agent2
+ExecStart=/usr/bin/python3 epm.py --tokens /home/ubuntu/vpnca/tokens.json --policy-dir /home/ubuntu/vpnca/policy --events /home/ubuntu/vpnca/events.log --port 8444 --tls-cert /home/ubuntu/vpnca/signer-tls.crt --tls-key /home/ubuntu/vpnca/signer-tls.key
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+StandardOutput=append:/home/ubuntu/vpnca/epm.log
+StandardError=append:/home/ubuntu/vpnca/epm.log
+
+[Install]
+WantedBy=multi-user.target

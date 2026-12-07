@@ -1,0 +1,36 @@
+@startuml
+title How a tunnel comes up with nothing configured in advance
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+skinparam SequenceGroupBodyBackgroundColor #F8FAFC
+participant "Endpoint X\nconnector" as CX #DBEAFE
+participant "Control Plane\ndirectory" as DIR #FDE68A
+participant "Endpoint X\nstrongSwan" as SX #D1FAE5
+participant "Endpoint Y\nstrongSwan" as SY #D1FAE5
+participant "Endpoint Y\nagent" as AY #DBEAFE
+== Both endpoints keep their address on file ==
+CX -> DIR : register (token): "I am X, at this address"
+note over DIR : Y registers the same way,\nso the directory knows both
+== X wants to talk to Y ==
+CX -> DIR : who is Y ?
+DIR --> CX : signed answer: Y, address, "for X", expires in 60 s
+CX -> CX : check signature, asker, peer, expiry
+CX -> CX : add Y to the firewall list (fail-closed)
+CX -> SX : load a connection for Y, initiate
+SX -> SY : IKE_SA_INIT (ECDH P-384)
+SX -> SY : IKE_INTERMEDIATE (ML-KEM-768)
+SX -> SY : IKE_AUTH (certificates, ECDSA P-384)
+SY -> AY : policy check for X (allow or refuse)
+AY --> SY : allow
+SY --> SX : accepted
+SX <-> SY : ESP transport tunnel, AES-256-GCM
+note over SY : generic responder:\nno per-peer set-up,\nthe caller is added to the\nfirewall list when accepted
+@enduml

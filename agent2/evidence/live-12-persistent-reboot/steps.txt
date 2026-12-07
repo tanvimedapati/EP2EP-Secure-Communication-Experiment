@@ -1,0 +1,37 @@
+before reboot, at 05:50:36
+boot id: b911c144  uptime: up 14 minutes
+swanctl mounts: 3
+issuing reboot at 05:50:37
+ssh answers again at 05:51:00
+boot id: 1b9fe494  uptime: up 0 minutes
+swanctl mounts: 3
+/opt/mldsa-swanctl /etc/swanctl
+/opt/mldsa-swanctl /opt/ss-master/etc/swanctl
+/opt/ss-master/sbin/swanctl /usr/sbin/swanctl
+etc-swanctl.mount                      active=active
+usr-sbin-swanctl.mount                 active=active
+opt-ss\x2dmaster-etc-swanctl.mount     active=active
+strongswan                             active=active
+onedome-nft                            active=active
+onedome-agent                          active=active
+onedome-epcert                         active=active
+onedome-ctl                            active=inactive
+-- swanctl is the 6.1.0 build:
+strongSwan swanctl 6.1.0
+-- connection loaded:
+t1-b: IKEv2, reauthentication every 120s, no rekeying, dpd delay 10s
+-- certificate:
+notBefore=Dec  1 05:47:50 2026 GMT
+notAfter=Dec  1 05:54:20 2026 GMT
+now 05:51:20
+-- agent errors since boot:
+0
+{"ts":"2026-12-01T05:51:19Z","event":"cycle","tenant_version":5,"endpoint_version":1,"closed":0,"errors":0}
+-- renewal log:
+{"ts":"2026-12-01T05:48:20Z","event":"cert_requested","id":"ep-b.t42.vpn.1dome"}
+{"ts":"2026-12-01T05:48:20Z","event":"cert_installed","id":"ep-b.t42.vpn.1dome","not_after":"2026-12-01T05:54:20Z","fingerprint":"b672ad5c453de642"}
+initiate at 05:51:27
+initiate completed successfully
+3 packets transmitted, 3 received, 0% packet loss, time 2032ms
+rtt min/avg/max/mdev = 0.752/0.991/1.132/0.169 ms
+t1-b: #363013, ESTABLISHED, IKEv2, 3928187e259b8c56_i 63bc9a

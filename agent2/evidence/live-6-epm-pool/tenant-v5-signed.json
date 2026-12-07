@@ -1,0 +1,12 @@
+{
+  "tenant_id": "t42",
+  "scope": "tenant",
+  "policy_version": 5,
+  "default_action": "allow",
+  "denied_peers": [],
+  "signature": {
+    "alg": "ECDSA-P384",
+    "key_id": "cp-policy-test",
+    "value": "b64:MGQCMHqrhGtDySqyVnpovGk/qU6lFU29YoK0uqypUvOVoLBsFyXeD5WFIWxPvmzPHZX0agIwVD7W6clkgOL9bjGttwuEPT6rOegwG1WFTLjhySuWhJhLhBKspu2shUNzSCbbBlUz"
+  }
+}

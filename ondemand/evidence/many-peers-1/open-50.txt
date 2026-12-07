@@ -1,0 +1,18 @@
+fleet of 50 peers: 50 identities on C call one hub (own strongSwan in its own network namespace on C), recorded 2026-12-02T07:32:43Z
+
+## before
+fleet charon: RSS=13776 kB, threads=17, cpu_ticks=487
+hub   charon: RSS=12244 kB, threads=17, cpu_ticks=168
+hub IKE SAs: 0
+
+## opening 50 tunnels one after another (each: directory lookup, signed answer, connection load, handshake)
+ep-p26 FAILED: {"ts":"2026-12-02T07:32:54Z","event":"failed","peer":"ep-hub.t42.vpn.1dome","error":"strongSwan: Command failed: establishing CHILD_SA 'od' failed"}
+newly opened: 49  already open: 0  failed: 1  total wall time: 19.552602536 s
+per open (whole command, incl. python start): min 0.30  median 0.38  max 0.45 s
+
+## after
+fleet charon: RSS=14316 kB, threads=17, cpu_ticks=712
+hub   charon: RSS=12700 kB, threads=17, cpu_ticks=301
+fleet side: IKE SAs=49, kernel ESP states=98, policies=106
+hub side:   IKE SAs=49, kernel ESP states=98, policies=106
+protected peers (fleet firewall set): 2

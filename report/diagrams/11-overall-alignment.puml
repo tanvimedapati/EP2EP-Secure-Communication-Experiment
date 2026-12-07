@@ -1,0 +1,63 @@
+@startuml
+title The whole picture in plain words : offices, devices and the private phone line
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+skinparam LegendBackgroundColor #FFFBEB
+skinparam LegendBorderColor #B45309
+
+package "HEAD OFFICE (Control Plane) : only does paperwork, never joins a call" as HQ #FEF3C7 {
+  rectangle "ID-card desk\nissues a short-lived ID card\n(certificate) to every device" as ID #FDE68A
+  rectangle "Phone book\nwhere is each device now?\n(signed, cannot be faked)" as PB #FDE68A
+  rectangle "Rulebook\nwho may talk to whom\n(signed, only gets newer)" as RB #FDE68A
+  ID -[hidden]right- PB
+  PB -[hidden]right- RB
+}
+
+package "REGIONAL OFFICES (EPMs) : keep copies of the rulebook and phone book near the devices" as RO #FFEDD5 {
+  rectangle "Office for Europe" as RE #FED7AA
+  rectangle "Office for Asia" as RA #FED7AA
+  RE -[hidden]right- RA
+}
+
+package "LONDON" as LON #EFF6FF {
+  rectangle "Device A\nAgent : reads the rulebook,\nhangs up calls no longer allowed\nVPN : builds the private line\nGuard : nothing leaves unprotected" as A #DBEAFE
+  rectangle "Device B\n(same parts)" as B #DBEAFE
+  A -[hidden]down- B
+}
+
+package "INDIA" as IND #EFF6FF {
+  rectangle "Device C\n(same parts)" as C #DBEAFE
+  rectangle "Device D\n(same parts)" as D #DBEAFE
+  C -[hidden]down- D
+}
+
+rectangle "Relay (spare)\nonly when two devices cannot reach each other.\nIt passes sealed envelopes and cannot read them." as RL #E5E7EB
+
+PB -down-> RE : keeps copies up to date
+PB -down-> RA : keeps copies up to date
+
+A -up-> RE : (1) get the ID card\n(2) ask the phone book\n(3) read the rules\n(ordinary web traffic)
+C -up-> RA
+
+A <-right-> C : (4) PRIVATE DIRECT LINE\nstraight between the devices,\nsealed end to end
+B <-right-> D : same, for every pair
+
+B .down.> RL : only if no direct line is possible
+D .down.> RL
+
+legend bottom
+  Why it is safe
+  - Every device proves who it is with its ID card.
+  - Every call is checked against the rulebook at BOTH ends.
+  - If the rulebook changes, calls are hung up within seconds.
+  - If the head office is down, calls go on until the ID cards run out, then stop. Nothing is ever sent unprotected.
+endlegend
+@enduml

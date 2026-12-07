@@ -1,0 +1,46 @@
+Scaling measurements, 01/12/2026. Lab: control VM (8 cores, 32 GB), dev-a and dev-b (strongSwan 6.1.0).
+Everything below is MEASURED on the lab. Fleet figures at the end are CALCULATED from these.
+
+1. Policy size and decision speed (m_policy.py, offline, real signing key, median of runs)
+entries tenant_KB  sign_ms    verify+parse render_ms    decide_us    plan_1000_ms   policy_cycle_ms
+10      1.1        18         35           0.0          34.7         1.0            36
+256     22.1       17         39           0.4          38.8         0.9            40
+4096    358.1      30         58           6.9          27.7         2.5            67
+10000   877.1      49         88           11.0         27.6         5.4            104
+policy_cycle = check signature + parse + write files + plan over 1000 sessions.
+decide_us = one allow/deny decision with the full deny list and 50 group rules.
+
+2. EPM stand-in under load (m_epm.py, m_epm2.py; isolated instance on port 18450, own token set and certificate, removed afterwards)
+Each request opens a new TLS connection, as the agent does. Tenant policy of 4096 entries (358 KB).
+Step-up run (m_epm2.py), 1000 tokens, 304 = policy unchanged:
+304 (1 client)    62 req/s   p50 15.9 ms   p99 23.0 ms     errors 0
+304 (4 clients)   87 req/s   p50 46.1 ms   p99 57.0 ms     errors 0
+304 (8 clients)   92 req/s   p50 79.3 ms   p99 1038.8 ms   errors 0
+304 (16 clients)  92 req/s   p50 86.6 ms   p99 2168.4 ms   errors 0
+304 (24 clients)  83 req/s   p50 87.0 ms   p99 4764.0 ms   errors 0
+200 (8 clients, full 358 KB policy each time)  86 req/s  p50 82.2 ms  p99 299.2 ms  errors 0
+First run (m_epm.py), 48 clients at once, kept for honesty: about 90 req/s, errors 20 to 26 per 12 s, p99 4.8 to 7.2 s.
+At 10000 tokens it was about 47 req/s: the stand-in re-reads its token file on every request.
+Reading: one stand-in instance saturates near 90 requests per second. It is one small Python process.
+
+3. Certificate signer stand-in (m_signer.py, throwaway CA, ECDSA P-384, in-process, 160 requests)
+workers 1 : 17.2 per second, median 58 ms
+workers 4 : 101.1 per second, median 36 ms
+workers 8 : 213.8 per second, median 35 ms, failures 0 (8 cores)
+
+4. Real tunnel handshakes (handshakes.txt, dev-b opens t1-b 30 times)
+30 of 30 succeeded. Seconds per handshake: min 0.275, median 0.302, max 0.341.
+strongSwan CPU for 30 handshakes: dev-a 154 ticks, dev-b 186 ticks (100 ticks = 1 s), so about 51 ms and 62 ms per handshake.
+
+5. Footprint on a running endpoint (footprint.txt)
+agent: 25 MB, 48 s CPU in 11509 s (about 0.4 %); certificate program 23 MB; strongSwan 12 to 13 MB.
+
+6. Calculated fleet figures (not measured)
+Endpoints          polls/s at 60 s   polls/s at 10 s   certificates/s (25 min cert, renew at 2/3)
+10,000             167               1,000             10
+100,000            1,667             10,000            100
+EPM instances needed at 90 requests per second each: 10,000 endpoints at 60 s = 2; at 10 s = 12; 100,000 endpoints at 60 s = 19.
+The signer measured 214 per second on this VM, above the 100 per second needed for 100,000 endpoints.
+Policy is checked by each endpoint on its own CPU, so its cost does not grow with fleet size, only with that endpoint's own policy size.
+
+NOT measured: many real peers per endpoint (only 1 tunnel per node here), NAT and relay, a real CA, a real EPM, real network latency between sites.

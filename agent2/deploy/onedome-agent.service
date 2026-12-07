@@ -1,0 +1,18 @@
+[Unit]
+Description=1DOME policy agent (PoC prototype)
+After=strongswan.service onedome-nft.service network-online.target etc-swanctl.mount
+Requires=etc-swanctl.mount
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/onedome/agent2
+ExecStart=/usr/bin/python3 /opt/onedome/agent2/agent.py --base https://@CP_HOST@:8444 --token-file /etc/onedome/enrol.token --ca /etc/swanctl/x509ca/vpn-ca.crt --pubkey /etc/onedome/policy-sign.pub --local-id @ID@ --cert /etc/swanctl/x509/@SHORT@.crt --poll-s 10
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+StandardOutput=append:/var/log/onedome/agent.log
+StandardError=append:/var/log/onedome/agent.log
+
+[Install]
+WantedBy=multi-user.target

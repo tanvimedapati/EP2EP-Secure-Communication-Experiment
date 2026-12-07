@@ -1,0 +1,42 @@
+@startuml
+title How the design was tested : real parts, stand-ins and the agent
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+
+package "Control VM : stand-ins for the Control Plane and the EPM pool" as CP #FEF3C7 {
+  rectangle "Certificate signer\n6-minute certificates\n(test CA, ECDSA P-384)" as SIG #FDE68A
+  rectangle "Load balancer" as LB #FDE68A
+  rectangle "EPM 1" as E1 #FDE68A
+  rectangle "EPM 2" as E2 #FDE68A
+  rectangle "Alert checker\nmissed and failed logins" as AL #FDE68A
+  LB -down-> E1
+  LB -down-> E2
+  AL -[hidden]right-> SIG
+}
+
+package "dev-a\nendpoint" as NA {
+  rectangle "Agent (Python prototype)\nfetch and check policy,\nclose tunnels,\nrenew certificate" as A_AG #DBEAFE
+  rectangle "strongSwan\nIKEv2 + IPsec" as A_SS #D1FAE5
+  A_AG -down-> A_SS : control\ninterface
+}
+
+package "dev-b\nendpoint" as NB {
+  rectangle "Agent (Python prototype)\nfetch and check policy,\nclose tunnels,\nrenew certificate" as B_AG #DBEAFE
+  rectangle "strongSwan\nIKEv2 + IPsec" as B_SS #D1FAE5
+  B_AG -down-> B_SS : control\ninterface
+}
+
+A_AG -up-> SIG : HTTPS
+B_AG -up-> SIG : HTTPS
+A_AG -up-> LB : HTTPS, poll\nevery 10 s
+B_AG -up-> LB : HTTPS, poll\nevery 10 s
+A_SS <-right-> B_SS : direct tunnel\n(IKEv2 + ESP)
+@enduml

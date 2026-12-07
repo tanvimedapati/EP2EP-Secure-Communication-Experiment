@@ -1,0 +1,18 @@
+[Unit]
+Description=1DOME stand-in load balancer in front of the EPM pool (PoC)
+After=onedome-epm@8446.service onedome-epm@8447.service
+Wants=onedome-epm@8446.service onedome-epm@8447.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/strongswan-lab-results/doc-model-test/agent2
+ExecStart=/usr/bin/python3 lb.py --port 8444 --backend 127.0.0.1:8446 --backend 127.0.0.1:8447
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+StandardOutput=append:/home/ubuntu/vpnca/lb.log
+StandardError=append:/home/ubuntu/vpnca/lb.log
+
+[Install]
+WantedBy=multi-user.target

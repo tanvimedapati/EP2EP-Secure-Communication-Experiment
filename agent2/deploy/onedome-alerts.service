@@ -1,0 +1,15 @@
+[Unit]
+Description=1DOME stand-in alert checker for missed and failed logins (PoC)
+After=onedome-epm@8446.service onedome-signer.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/strongswan-lab-results/doc-model-test/agent2
+ExecStart=/usr/bin/python3 alerts.py --tokens /home/ubuntu/vpnca/tokens.json --policy-dir /home/ubuntu/vpnca/policy --signer-log /home/ubuntu/vpnca/signer.log --out /home/ubuntu/vpnca/alerts.log --interval-s 15 --miss-after-s 60 --missed-pct 5 --fail-window-s 900 --fail-n 5
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

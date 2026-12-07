@@ -1,0 +1,3 @@
+/opt/mldsa-swanctl /etc/swanctl
+/opt/mldsa-swanctl /opt/ss-master/etc/swanctl
+/opt/ss-master/sbin/swanctl /usr/sbin/swanctl

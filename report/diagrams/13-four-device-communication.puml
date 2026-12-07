@@ -1,0 +1,52 @@
+@startuml
+title Communication between the four endpoints and the Control Plane (02/12/2026)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+skinparam LegendBackgroundColor #FFFBEB
+skinparam LegendBorderColor #B45309
+
+package "Control VM 172.16.6.43 : signer, EPM pool + balancer, peer directory (8451), alert checker" as CP #FEF3C7 {
+  rectangle "Peer directory\nregister, signed lookup" as DIR #FDE68A
+  rectangle "Signer + EPM pool\ncertificates, signed policy" as SE #FDE68A
+  DIR -[hidden]right- SE
+}
+
+package "Network 10.200.6.0/24\n(behind 1:1 NAT)" as N1 #EFF6FF {
+  rectangle "ep-a : dev-a\n10.200.6.54\nfloating 172.16.6.132" as A #DBEAFE
+  rectangle "ep-b : dev-b\n10.200.6.159\nfloating 172.16.6.109" as B #DBEAFE
+}
+
+package "Network 10.200.5.0/24\n(behind 1:1 NAT)" as N2 #EFF6FF {
+  rectangle "ep-c : dev-tanvi-1\n10.200.5.63\nfloating 172.16.6.116" as C #DBEAFE
+  rectangle "ep-d : dev-tanvi-2\n10.200.5.59\nfloating 172.16.6.152" as D #DBEAFE
+}
+
+A <-down-> B #1D4ED8 : same /24, claimed address\nfixed tunnel t1-b and\ntunnel on demand
+C <-down-> D #1D4ED8 : same /24, claimed address\ntunnel on demand
+A <-right-> C #B91C1C : different /24, seen address\nNAT-T UDP 4500
+B <-right-> D #B91C1C
+A <-[#B91C1C]-> D
+B <-[#B91C1C]-> C
+
+DIR -[hidden]down- A
+SE -[hidden]down- C
+A -[hidden]right- C
+B -[hidden]right- D
+N1 -up-> CP #475569 : HTTPS\nregister, lookup,\ncertificate, policy
+N2 -up-> CP #475569 : HTTPS\nregister, lookup,\ncertificate, policy
+
+legend bottom
+  Every double arrow between endpoints is an IKEv2 SA with an ESP child SA, opened on demand
+  (ECP-384 + ML-KEM-768, AES-256-GCM, transport mode, ICMP selector).
+  Results : 10 of 10 directed openings, ESP packets counted on both ends. The Control Plane is not in the data path.
+  The two /24 networks cannot reach each other's private addresses, so different-network pairs use the seen (floating) address.
+endlegend
+@enduml

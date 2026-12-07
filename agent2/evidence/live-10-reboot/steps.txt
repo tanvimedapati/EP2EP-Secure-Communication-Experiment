@@ -1,0 +1,54 @@
+before reboot, at 05:36:11
+boot id: 7200b9e1  uptime: up 6 days, 16 hours, 36 minutes
+sessions: 1
+notAfter=Dec  1 05:41:58 2026 GMT
+strongswan=active onedome-nft=active onedome-agent=active onedome-epcert=active 
+issuing reboot at 05:36:12
+ssh answers again at 05:36:39 (                   23 s after I started waiting)
+boot id: b911c144  uptime: up 0 minutes
+ssh.socket       enabled=enabled   active=active
+strongswan       enabled=enabled   active=active
+onedome-nft      enabled=enabled   active=active
+onedome-agent    enabled=enabled   active=active
+onedome-epcert   enabled=enabled   active=active
+onedome-web      enabled=enabled   active=active
+onedome-ctl      enabled=disabled  active=inactive
+-- fail-closed rule present: 1
+-- sessions: 0  loaded conns: 0
+-- certificate:
+now 05:36:59
+-- renewal log:
+{"ts":"2026-12-01T05:36:48Z","event":"signer_unreachable","id":"ep-b.t42.vpn.1dome","error":"[Errno 2] No such file or directory"}
+{"ts":"2026-12-01T05:36:58Z","event":"cert_requested","id":"ep-b.t42.vpn.1dome"}
+{"ts":"2026-12-01T05:36:58Z","event":"signer_unreachable","id":"ep-b.t42.vpn.1dome","error":"[Errno 2] No such file or directory"}
+-- agent log:
+{"ts":"2026-12-01T05:36:53Z","event":"error","error":"[Errno 2] No such file or directory"}
+{"ts":"2026-12-01T05:36:53Z","event":"error","error":"report: [Errno 2] No such file or directory"}
+{"ts":"2026-12-01T05:36:53Z","event":"cycle","tenant_version":0,"endpoint_version":0,"closed":0,"errors":2}
+-- files the agent wrote:
+05:28:50 groups.map
+05:28:50 peers.deny
+05:28:50 policy.rules
+before: connecting to 'unix:///var/run/charon.vici' failed: Permission denied
+mounted
+after:  connecting to 'unix:///var/run/charon.vici' failed: Permission denied
+swanctl mounts now: 3
+no authorities found, 0 unloaded
+no pools found, 0 unloaded
+loaded connection 't1-b'
+successfully loaded 1 connections, 1 unloaded
+t1-b: IKEv2, reauthentication every 120s, no rekeying, dpd delay 10s
+-- renewal log:
+{"ts":"2026-12-01T05:40:39Z","event":"cert_requested","id":"ep-b.t42.vpn.1dome"}
+{"ts":"2026-12-01T05:40:39Z","event":"cert_installed","id":"ep-b.t42.vpn.1dome","not_after":"2026-12-01T05:46:39Z","fingerprint":"9dc86f6dad312805"}
+-- agent log:
+{"ts":"2026-12-01T05:40:53Z","event":"cycle","tenant_version":5,"endpoint_version":1,"closed":0,"errors":0}
+notBefore=Dec  1 05:40:09 2026 GMT
+notAfter=Dec  1 05:46:39 2026 GMT
+now 05:40:53
+initiate at 05:41:07
+[IKE] IKE_SA t1-b[1] established between 10.200.6.159[ep-b.t42.vpn.1dome]...10.200.6.54[ep-a.t42.vpn.1dome]
+initiate completed successfully
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 0.897/1.050/1.237/0.140 ms
+agent errors between boot and repair: 78

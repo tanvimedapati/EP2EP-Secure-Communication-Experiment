@@ -1,0 +1,17 @@
+start 2026-12-01T04:48:53Z
+t1-b: #362975, ESTABLISHED, IKEv2, 96dc07c5bd174a88_i 2ad0286f611489e8_r*
+published tenant v4 signed by ANOTHER key at 04:48:54
+{"ts":"2026-12-01T04:49:06Z","event":"error","error":"tenant file: bad signature"}
+{"ts":"2026-12-01T04:49:06Z","event":"cycle","tenant_version":3,"endpoint_version":3,"closed":0,"errors":1}
+deny-file-end
+t1-b: #362975, ESTABLISHED, IKEv2, 96dc07c5bd174a88_i 2ad0286f611489e8_r*
+published tenant v2 (valid signature, OLDER than v3) at 04:49:09
+{"ts":"2026-12-01T04:49:17Z","event":"error","error":"tenant file: version 2 is older than 3"}
+{"ts":"2026-12-01T04:49:17Z","event":"cycle","tenant_version":3,"endpoint_version":1,"closed":0,"errors":1}
+deny-file-end
+t1-b: #362704, ESTABLISHED, IKEv2, 96dc07c5bd174a88_i* 2ad0286f611489e8_r
+{"ts": "2026-12-01T04:49:17Z", "id": "ep-b.t42.vpn.1dome", "status": {"tenant_version": 3, "endpoint_version": 1, "errors": ["tenant file: version 2 is older than 3"]}}
+restored tenant v3 at 04:49:24
+{"ts":"2026-12-01T04:49:35Z","event":"cycle","tenant_version":3,"endpoint_version":3,"closed":0,"errors":0}
+{"ts":"2026-12-01T04:49:37Z","event":"cycle","tenant_version":3,"endpoint_version":1,"closed":0,"errors":0}
+t1-b: #362975, ESTABLISHED, IKEv2, 96dc07c5bd174a88_i 2ad0286f611489e8_r*

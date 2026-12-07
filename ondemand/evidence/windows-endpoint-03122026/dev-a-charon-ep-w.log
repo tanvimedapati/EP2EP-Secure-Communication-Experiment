@@ -1,0 +1,448 @@
+Dec 03 05:28:08 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[500] to 10.200.6.54[500]
+Dec 03 05:28:08 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[500] to 10.200.6.54[500] (312 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 06[CFG] looking for an IKEv2 config for 10.200.6.54...10.9.8.10
+Dec 03 05:28:08 dev-a charon[840081]: 06[IKE] remote endpoint changed from 0.0.0.0 to 10.9.8.10[500]
+Dec 03 05:28:08 dev-a charon[840081]: 06[IKE] 10.9.8.10 is initiating IKE_SA (unnamed)[698]
+Dec 03 05:28:08 dev-a charon[840081]: 06[NET] sending packet: from 10.200.6.54[500] to 10.9.8.10[500] (365 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[500] to 10.9.8.10[500]
+Dec 03 05:28:08 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:08 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:08 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1248 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 08[IKE] remote endpoint changed from 10.9.8.10[500] to 10.9.8.10[4500]
+Dec 03 05:28:08 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (66 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1153 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:28:08 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:08 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1023 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 07[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:28:08 dev-a charon[840081]: 07[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:28:08 dev-a charon[840081]: 07[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG] looking for peer configs matching 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:28:08 dev-a charon[840081]: 07[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:28:08 dev-a charon[840081]: 07[IKE] IKE_SA onedome-any[698] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG] looking for a child config for 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:28:08 dev-a charon[840081]: 07[CFG]  config: 10.9.8.10/32[icmp], received: 10.9.8.10/32[icmp] => match: 10.9.8.10/32[icmp]
+Dec 03 05:28:08 dev-a charon[840081]: 07[CHD]   SPI 0xc58ff4a9, src 10.9.8.10 dst 10.200.6.54
+Dec 03 05:28:08 dev-a charon[840081]: 07[CHD]   SPI 0xc969551a, src 10.200.6.54 dst 10.9.8.10
+Dec 03 05:28:08 dev-a charon[840081]: 07[IKE] CHILD_SA any{696} established with SPIs c58ff4a9_i c969551a_o and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:28:08 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (845 bytes)
+Dec 03 05:28:08 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:28:18 dev-a charon[840081]: 06[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:28:18 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:28:19 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:19 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:28:44 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:28:44 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:28:44 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:44 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:28:54 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:28:54 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:28:54 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:28:54 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:04 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:04 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:04 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:04 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:14 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:14 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:14 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:14 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:24 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:24 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:24 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:24 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:34 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:34 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:34 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:34 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:44 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:44 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:44 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:44 dev-a charon[840081]: 03[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:29:54 dev-a charon[840081]: 06[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:29:54 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:29:54 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:29:54 dev-a charon[840081]: 15[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:30:04 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:30:04 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:04 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:04 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:30:06 dev-a charon[840081]: 15[IKE] initiating IKE_SA onedome-any[700] to 10.9.8.10
+Dec 03 05:30:06 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (312 bytes)
+Dec 03 05:30:06 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:06 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:06 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (345 bytes)
+Dec 03 05:30:06 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1248 bytes)
+Dec 03 05:30:06 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (66 bytes)
+Dec 03 05:30:06 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:06 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1153 bytes)
+Dec 03 05:30:07 dev-a charon[840081]: 08[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:30:07 dev-a charon[840081]: 08[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (892 bytes)
+Dec 03 05:30:07 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 12[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (941 bytes)
+Dec 03 05:30:07 dev-a charon[840081]: 12[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:30:07 dev-a charon[840081]: 12[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:30:07 dev-a charon[840081]: 12[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:30:07 dev-a charon[840081]: 12[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:30:07 dev-a charon[840081]: 12[IKE] IKE_SA onedome-any[700] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG]  config: 10.9.8.10/32[icmp], received: 10.9.8.10/32[icmp] => match: 10.9.8.10/32[icmp]
+Dec 03 05:30:07 dev-a charon[840081]: 12[CHD]   SPI 0xcb00327a, src 10.9.8.10 dst 10.200.6.54
+Dec 03 05:30:07 dev-a charon[840081]: 12[CHD]   SPI 0xcb969b9c, src 10.200.6.54 dst 10.9.8.10
+Dec 03 05:30:07 dev-a charon[840081]: 12[IKE] CHILD_SA any{698} established with SPIs cb00327a_i cb969b9c_o and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:30:07 dev-a charon[840081]: 12[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:30:07 dev-a charon[840081]: 09[IKE] deleting IKE_SA onedome-any[698] between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:30:07 dev-a charon[840081]: 09[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (65 bytes)
+Dec 03 05:30:07 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:07 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:30:17 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:30:17 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:17 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:17 dev-a charon[840081]: 03[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:30:27 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:30:27 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:27 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:27 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:30:37 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:30:37 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:37 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:37 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:30:47 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:30:47 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:47 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:47 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:30:57 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:30:57 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:30:57 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:30:57 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:07 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:07 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:07 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:07 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:17 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:17 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:17 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:17 dev-a charon[840081]: 12[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:27 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:27 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:27 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:27 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:37 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:37 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:37 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:37 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:47 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:47 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:47 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:47 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:31:57 dev-a charon[840081]: 11[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:31:57 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:31:57 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:31:57 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 12[IKE] initiating IKE_SA onedome-any[703] to 10.9.8.10
+Dec 03 05:32:02 dev-a charon[840081]: 12[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (312 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (345 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1248 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (66 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1153 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 06[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:32:02 dev-a charon[840081]: 06[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (893 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (940 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 07[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:32:02 dev-a charon[840081]: 07[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:32:02 dev-a charon[840081]: 07[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:32:02 dev-a charon[840081]: 07[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:32:02 dev-a charon[840081]: 07[IKE] IKE_SA onedome-any[703] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG]  config: 10.9.8.10/32[icmp], received: 10.9.8.10/32[icmp] => match: 10.9.8.10/32[icmp]
+Dec 03 05:32:02 dev-a charon[840081]: 07[CHD]   SPI 0xcc6b3b0f, src 10.9.8.10 dst 10.200.6.54
+Dec 03 05:32:02 dev-a charon[840081]: 07[CHD]   SPI 0xc0322eee, src 10.200.6.54 dst 10.9.8.10
+Dec 03 05:32:02 dev-a charon[840081]: 07[IKE] CHILD_SA any{701} established with SPIs cc6b3b0f_i c0322eee_o and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:32:02 dev-a charon[840081]: 07[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:32:02 dev-a charon[840081]: 10[IKE] deleting IKE_SA onedome-any[700] between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:32:02 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (65 bytes)
+Dec 03 05:32:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:02 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:32:12 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:32:12 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:12 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:12 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:32:22 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:32:22 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:22 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:22 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:32:32 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:32:32 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:32 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:32 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:32:42 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:32:42 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:42 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:42 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:32:52 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:32:52 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:32:52 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:32:52 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:02 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:33:02 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:02 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:02 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:12 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:33:12 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:12 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:12 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:22 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:33:22 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:22 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:22 dev-a charon[840081]: 15[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:32 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:33:32 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:32 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:32 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:42 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:33:42 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:42 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:42 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 12[IKE] initiating IKE_SA onedome-any[705] to 10.9.8.10
+Dec 03 05:33:51 dev-a charon[840081]: 12[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (312 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 03[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (345 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1248 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (66 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1153 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 13[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:33:51 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (893 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (940 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 07[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:33:51 dev-a charon[840081]: 07[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:33:51 dev-a charon[840081]: 07[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:33:51 dev-a charon[840081]: 07[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:33:51 dev-a charon[840081]: 07[IKE] IKE_SA onedome-any[705] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG]  config: 10.9.8.10/32[icmp], received: 10.9.8.10/32[icmp] => match: 10.9.8.10/32[icmp]
+Dec 03 05:33:51 dev-a charon[840081]: 07[CHD]   SPI 0xc5f75c6b, src 10.9.8.10 dst 10.200.6.54
+Dec 03 05:33:51 dev-a charon[840081]: 07[CHD]   SPI 0xc25f7564, src 10.200.6.54 dst 10.9.8.10
+Dec 03 05:33:51 dev-a charon[840081]: 07[IKE] CHILD_SA any{703} established with SPIs c5f75c6b_i c25f7564_o and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:33:51 dev-a charon[840081]: 15[IKE] deleting IKE_SA onedome-any[703] between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:33:51 dev-a charon[840081]: 07[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:33:51 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (65 bytes)
+Dec 03 05:33:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:33:51 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:34:01 dev-a charon[840081]: 11[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:01 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:01 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:01 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:34:11 dev-a charon[840081]: 08[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:11 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:11 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:11 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:34:21 dev-a charon[840081]: 08[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:21 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:21 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:21 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:34:31 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:31 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:31 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:31 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:34:41 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:41 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:41 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:41 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:34:51 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:34:51 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:34:51 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:34:51 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:01 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:01 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:01 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:01 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:11 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:11 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:11 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:11 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:21 dev-a charon[840081]: 09[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:21 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:21 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:21 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:31 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:31 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:31 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:31 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:41 dev-a charon[840081]: 06[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:41 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:41 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:41 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 13[IKE] initiating IKE_SA onedome-any[707] to 10.9.8.10
+Dec 03 05:35:49 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (312 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (345 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1248 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (66 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1153 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 10[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:35:49 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (892 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 12[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (948 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 12[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:35:49 dev-a charon[840081]: 12[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:35:49 dev-a charon[840081]: 12[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:35:49 dev-a charon[840081]: 12[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:35:49 dev-a charon[840081]: 12[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:35:49 dev-a charon[840081]: 12[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:35:49 dev-a charon[840081]: 12[IKE] IKE_SA onedome-any[707] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:35:49 dev-a charon[840081]: 12[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:35:49 dev-a charon[840081]: 12[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:35:49 dev-a charon[840081]: 14[IKE] deleting IKE_SA onedome-any[705] between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:35:49 dev-a charon[840081]: 12[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:35:49 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (65 bytes)
+Dec 03 05:35:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:49 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:35:59 dev-a charon[840081]: 11[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:35:59 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:35:59 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:35:59 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:09 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:09 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:09 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:09 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:19 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:19 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:19 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:19 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:29 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:29 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:29 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:29 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:39 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:39 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:39 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:39 dev-a charon[840081]: 15[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:49 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:49 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:36:59 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:36:59 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:36:59 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:36:59 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:09 dev-a charon[840081]: 16[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:37:09 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:09 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:09 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:19 dev-a charon[840081]: 03[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:37:19 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:19 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:19 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:29 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:37:29 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:29 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:29 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:39 dev-a charon[840081]: 09[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:37:39 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:39 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:39 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:49 dev-a charon[840081]: 08[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (113 bytes)
+Dec 03 05:37:49 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:49 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:49 dev-a charon[840081]: 12[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (113 bytes)
+Dec 03 05:37:53 dev-a charon[840081]: 14[IKE] deleting IKE_SA onedome-any[707] between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:37:53 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (65 bytes)
+Dec 03 05:37:53 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:37:53 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:37:53 dev-a charon[840081]: 03[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[500] to 10.200.6.54[500]
+Dec 03 05:41:28 dev-a charon[840081]: 08[NET] received packet: from 10.9.8.10[500] to 10.200.6.54[500] (312 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 08[CFG] looking for an IKEv2 config for 10.200.6.54...10.9.8.10
+Dec 03 05:41:28 dev-a charon[840081]: 08[IKE] remote endpoint changed from 0.0.0.0 to 10.9.8.10[500]
+Dec 03 05:41:28 dev-a charon[840081]: 08[IKE] 10.9.8.10 is initiating IKE_SA (unnamed)[712]
+Dec 03 05:41:28 dev-a charon[840081]: 08[NET] sending packet: from 10.200.6.54[500] to 10.9.8.10[500] (365 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[500] to 10.9.8.10[500]
+Dec 03 05:41:28 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 10[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1248 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 10[IKE] remote endpoint changed from 10.9.8.10[500] to 10.9.8.10[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 07[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (66 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 07[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (1153 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 13[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (1023 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 13[ASN]   'C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome'
+Dec 03 05:41:28 dev-a charon[840081]: 13[ASN]   'ep-w.t42.vpn.1dome'
+Dec 03 05:41:28 dev-a charon[840081]: 13[IKE] received end entity cert "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG] looking for peer configs matching 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG]   using certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG]   certificate "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome" key: 384 bit ECDSA
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG] checking certificate status of "C=IN, O=1DOME Lab, CN=ep-w.t42.vpn.1dome"
+Dec 03 05:41:28 dev-a charon[840081]: 13[IKE] authentication of 'ep-w.t42.vpn.1dome' with ECDSA_WITH_SHA384_DER successful
+Dec 03 05:41:28 dev-a charon[840081]: 13[IKE] IKE_SA onedome-any[712] established between 10.200.6.54[ep-a.t42.vpn.1dome]...10.9.8.10[ep-w.t42.vpn.1dome]
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG] looking for a child config for 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG]  10.9.8.10/32[icmp]
+Dec 03 05:41:28 dev-a charon[840081]: 13[CFG]  config: 10.9.8.10/32[icmp], received: 10.9.8.10/32[icmp] => match: 10.9.8.10/32[icmp]
+Dec 03 05:41:28 dev-a charon[840081]: 13[CHD]   SPI 0xc450e0d2, src 10.9.8.10 dst 10.200.6.54
+Dec 03 05:41:28 dev-a charon[840081]: 13[CHD]   SPI 0xc9284eeb, src 10.200.6.54 dst 10.9.8.10
+Dec 03 05:41:28 dev-a charon[840081]: 13[IKE] CHILD_SA any{709} established with SPIs c450e0d2_i c9284eeb_o and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:41:28 dev-a charon[840081]: 13[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (843 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:28 dev-a charon[840081]: 11[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (69 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 11[IKE] closing CHILD_SA any{709} with SPIs c450e0d2_i (0 bytes) c9284eeb_o (0 bytes) and TS 10.200.6.54/32[icmp] === 10.9.8.10/32[icmp]
+Dec 03 05:41:28 dev-a charon[840081]: 11[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (69 bytes)
+Dec 03 05:41:28 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:38 dev-a charon[840081]: 10[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:41:38 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:38 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:38 dev-a charon[840081]: 16[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:41:48 dev-a charon[840081]: 12[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:41:48 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:48 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:48 dev-a charon[840081]: 14[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:41:58 dev-a charon[840081]: 14[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:41:58 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:41:58 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:41:58 dev-a charon[840081]: 09[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:42:08 dev-a charon[840081]: 15[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:42:08 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:42:08 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:42:08 dev-a charon[840081]: 06[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)
+Dec 03 05:42:18 dev-a charon[840081]: 09[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500] (57 bytes)
+Dec 03 05:42:18 dev-a charon[840081]: 05[NET] sending packet: from 10.200.6.54[4500] to 10.9.8.10[4500]
+Dec 03 05:42:18 dev-a charon[840081]: 04[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500]
+Dec 03 05:42:18 dev-a charon[840081]: 15[NET] received packet: from 10.9.8.10[4500] to 10.200.6.54[4500] (57 bytes)

@@ -1,0 +1,6 @@
+Dec 01 05:50:50 dev-b systemd[1]: Mounted etc-swanctl.mount - 1DOME strongSwan 6.1.0 configuration over /etc/swanctl (bind mount).
+Dec 01 05:50:50 dev-b systemd[1]: Mounted opt-ss\x2dmaster-etc-swanctl.mount - 1DOME strongSwan 6.1.0 configuration over /opt/ss-master/etc/
+Dec 01 05:50:50 dev-b systemd[1]: Mounted usr-sbin-swanctl.mount - 1DOME strongSwan 6.1.0 swanctl over /usr/sbin/swanctl (bind mount).
+Dec 01 05:50:56 dev-b systemd[1]: Starting strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl...
+Dec 01 05:50:56 dev-b charon[691]: 00[DMN] Starting IKE charon daemon (strongSwan 6.1.0, Linux 6.8.0-151-generic, x86_64)
+Dec 01 05:50:58 dev-b systemd[1]: Started strongswan.service - strongSwan IPsec IKEv1/IKEv2 daemon using swanctl.

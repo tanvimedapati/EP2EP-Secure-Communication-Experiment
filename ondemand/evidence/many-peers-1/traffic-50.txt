@@ -1,0 +1,5 @@
+## traffic through each of the 50 tunnels (recorded 2026-12-02T07:33:35Z)
+each of 50 identities pinged the hub 3 times: all replied=50, no reply=0
+hub: child SAs that received ESP traffic: 15
+hub: child SAs with 3 packets in: 0
+fleet firewall drops (plain traffic) before: packets 108   after: packets 108

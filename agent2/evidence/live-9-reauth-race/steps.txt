@@ -1,0 +1,4 @@
+start 2026-12-01T05:25:18Z (before the fix; tunnel started from dev-a, the lower id)
+initiate completed successfully
+fix deployed at 05:28:53
+after the fix (05:28:53 to 05:35:42): dev-a closed 1 session (a real duplicate, 8 s after both sides re-authenticated at once), dev-b closed 0; 406 pings over 408 s, no gap

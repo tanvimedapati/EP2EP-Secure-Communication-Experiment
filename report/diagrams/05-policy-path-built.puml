@@ -1,0 +1,26 @@
+@startuml
+title The policy path as built and tested
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam ParticipantBackgroundColor #E5E7EB
+
+participant "Admin" as AD
+participant "Stand-in EPM\n(control VM)" as EPM #FDE68A
+participant "Agent\n(on each endpoint)" as AG #DBEAFE
+participant "strongSwan" as SS #D1FAE5
+
+AD -> EPM : sign and publish policy\n(for example deny an endpoint)
+loop every 10 seconds
+  AG -> EPM : GET policy (If-None-Match)
+  EPM --> AG : new signed file, or 304 Not Modified
+end
+AG -> AG : check signature and version\n(refuse a bad or older file)
+AG -> AG : write deny list, rules and groups
+AG -> SS : list sessions
+AG -> SS : close tunnels that are now denied,\nexpired or duplicate
+AG -> EPM : POST applied versions and events
+note over AG, SS : Measured : tunnel closed 1 to 2 s after publishing\n(10 s poll, so up to 10 s in the worst case)
+@enduml

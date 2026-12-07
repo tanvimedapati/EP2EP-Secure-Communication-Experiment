@@ -1,0 +1,39 @@
+@startuml
+title How the design was tested : real parts and stand-ins
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 13
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+
+package "Control VM : stand-in for the Control Plane and EPM" as CP #FEF3C7 {
+  rectangle "Certificate signer\n6-minute certificates,\nrefuses denied endpoints" as SIG #FDE68A
+  rectangle "Test CA\nECDSA P-384" as CA #FDE68A
+  SIG -right-> CA
+}
+
+package "dev-a\nendpoint" as NA {
+  rectangle "Agent program\nrenews the certificate" as A_AG #DBEAFE
+  rectangle "Policy check\ndeny, groups, allow-only" as A_POL #DBEAFE
+  rectangle "strongSwan\nIKEv2 + IPsec" as A_SS #D1FAE5
+  A_AG -[hidden]down-> A_POL
+  A_POL -down-> A_SS
+}
+
+package "dev-b\nendpoint" as NB {
+  rectangle "Agent program\nrenews the certificate" as B_AG #DBEAFE
+  rectangle "Policy check\ndeny, groups, allow-only" as B_POL #DBEAFE
+  rectangle "strongSwan\nIKEv2 + IPsec" as B_SS #D1FAE5
+  B_AG -[hidden]down-> B_POL
+  B_POL -down-> B_SS
+}
+
+A_AG -up-> SIG : HTTPS
+B_AG -up-> SIG : HTTPS
+A_SS <-right-> B_SS : direct tunnel\n(IKEv2 + ESP)
+@enduml

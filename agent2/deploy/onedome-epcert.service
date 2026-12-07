@@ -1,0 +1,18 @@
+[Unit]
+Description=1DOME endpoint certificate renewal (PoC)
+After=strongswan.service network-online.target etc-swanctl.mount
+Requires=etc-swanctl.mount
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/onedome/lifecycle
+ExecStart=/usr/bin/python3 /opt/onedome/lifecycle/epcert.py loop --id @ID@ --url https://@CP_HOST@:8443/v1/vpn/cert --key /etc/swanctl/private/@SHORT@.key --cert /etc/swanctl/x509/@SHORT@.crt
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+StandardOutput=append:/var/log/onedome/epcert.log
+StandardError=append:/var/log/onedome/epcert.log
+
+[Install]
+WantedBy=multi-user.target

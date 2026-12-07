@@ -1,0 +1,13 @@
+[Unit]
+Description=1DOME certificate signer (Control Plane stand-in)
+After=network-online.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/lifecycle
+ExecStart=/usr/bin/python3 signer.py --dir @DIR@ --port @SIGNER_PORT@ --lifetime-s 86400 --tls-cert @DIR@/signer-tls.crt --tls-key @DIR@/signer-tls.key
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

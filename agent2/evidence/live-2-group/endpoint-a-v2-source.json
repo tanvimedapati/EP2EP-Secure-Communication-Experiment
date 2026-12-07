@@ -1,0 +1,1 @@
+{"tenant_id":"t42","endpoint_id":"ep-a.t42.vpn.1dome","policy_version":2,"rules":[{"id":"g-1","scope":"group:CORP-IT","peer":"group:SCADA","action":"deny"}],"groups":{"ep-a.t42.vpn.1dome":["CORP-IT"],"ep-b.t42.vpn.1dome":["SCADA"]}}

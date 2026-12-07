@@ -1,0 +1,18 @@
+start 2026-12-01T04:48:05Z
+t1-b: #362973, ESTABLISHED, IKEv2, b410db112629e97a_i 734a589108fffd4d_r*
+published endpoint v2 (deny group CORP-IT -> SCADA) at 04:48:06
+{"ts":"2026-12-01T04:48:08Z","event":"closed","unique_id":"362973","reason":"denied : rule: deny group:CORP-IT group:SCADA"}
+{"ts":"2026-12-01T04:48:08Z","event":"cycle","tenant_version":3,"endpoint_version":2,"closed":1,"errors":0}
+{"ts":"2026-12-01T04:48:18Z","event":"cycle","tenant_version":3,"endpoint_version":2,"closed":0,"errors":0}
+deny group:CORP-IT group:SCADA
+sessions-checked
+reopen attempt at 04:48:20
+initiate failed: establishing CHILD_SA 't1' failed
+[IKE] received AUTHENTICATION_FAILED notify error
+result=refuse (rule: deny group:CORP-IT group:SCADA)
+published endpoint v3 (rule removed) at 04:48:22
+[IKE] IKE_SA t1-b[362704] established between 10.200.6.159[ep-b.t42.vpn.1dome]...10.200.6.54[ep-a.t42.vpn.1dome]
+[IKE] CHILD_SA t1{271154} established with SPIs c30622db_i c4bedae0_o and TS 10.200.6.159/32 === 10.200.6.54/32
+initiate completed successfully
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 0.771/0.897/1.023/0.126 ms

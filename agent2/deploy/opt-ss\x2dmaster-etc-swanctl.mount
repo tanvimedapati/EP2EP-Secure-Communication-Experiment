@@ -1,0 +1,13 @@
+[Unit]
+Description=1DOME strongSwan 6.1.0 configuration over /opt/ss-master/etc/swanctl (bind mount)
+RequiresMountsFor=/opt/mldsa-swanctl
+Before=strongswan.service
+
+[Mount]
+What=/opt/mldsa-swanctl
+Where=/opt/ss-master/etc/swanctl
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

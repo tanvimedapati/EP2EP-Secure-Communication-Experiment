@@ -1,0 +1,14 @@
+new device ep-c: enrolment starts at 05:41:25
+{"ts":"2026-12-01T05:41:25Z","event":"key_made","id":"ep-c.t42.vpn.1dome"}
+{"ts":"2026-12-01T05:41:25Z","event":"cert_requested","id":"ep-c.t42.vpn.1dome"}
+{"ts":"2026-12-01T05:41:26Z","event":"cert_installed","id":"ep-c.t42.vpn.1dome","not_after":"2026-12-01T05:47:26Z","fingerprint":"5ec748a3c8811ca3"}
+-- the new certificate:
+subject=C = IN, O = 1DOME Lab, CN = ep-c.t42.vpn.1dome
+issuer=C = IN, O = 1DOME Lab, CN = T42 VPN CA
+notBefore=Dec  1 05:40:56 2026 GMT
+notAfter=Dec  1 05:47:26 2026 GMT
+/tmp/claude-1000/-home-ubuntu/6558bbd0-877d-471d-86bd-bc0657c6063c/scratchpad/epc/ep-c.crt: OK
+key file mode: -rw-------
+policy/tenant as ep-c: HTTP 200
+policy/endpoint as ep-c: HTTP 404
+cleaned up at 05:41:34

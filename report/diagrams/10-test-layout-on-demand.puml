@@ -1,0 +1,38 @@
+@startuml
+title Test layout on 02/12/2026 : four VMs treated as independent endpoints
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam RoundCorner 14
+skinparam packageStyle rectangle
+skinparam PackageBackgroundColor #F8FAFC
+skinparam PackageBorderColor #334155
+skinparam PackageFontSize 15
+skinparam PackageFontStyle bold
+package "Control VM" as CP #FEF3C7 {
+  rectangle "Certificate signer" as SIG #FDE68A
+  rectangle "EPM pool + balancer" as EPM #FDE68A
+  rectangle "Peer directory" as DIR #FDE68A
+  rectangle "Alert checker" as AL #FDE68A
+}
+package "dev-a and dev-b\n(fixed pair, not changed)" as AB #E2E8F0 {
+  rectangle "ep-a" as A #D1FAE5
+  rectangle "ep-b" as B #D1FAE5
+  A <-right-> B : fixed tunnel
+}
+package "ep-c (.116)" as C #DBEAFE {
+  rectangle "agent + connector\nstrongSwan 6.1.0" as CS #D1FAE5
+}
+package "ep-d (.152)" as D #DBEAFE {
+  rectangle "agent + connector\nstrongSwan 6.1.0" as DS #D1FAE5
+}
+CS <-right-> DS : tunnel made on demand\n(no tunnel configured in advance)
+A -up-> SIG
+B -up-> SIG
+CS -up-> DIR
+DS -up-> DIR
+CS -up-> EPM
+DS -up-> EPM
+AL -[hidden]right-> DIR
+@enduml

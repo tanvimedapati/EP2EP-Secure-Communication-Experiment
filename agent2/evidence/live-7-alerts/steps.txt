@@ -1,0 +1,7 @@
+alert checker started at 05:18:19
+<- dev-b agent stopped at 05:18:45
+{"ts":"2026-12-01T05:19:49Z","event":"alert","level":"CRITICAL","kind":"missed_logins","missed":["ep-b.t42.vpn.1dome"],"active":2,"percent":50.0,"reading":"endpoints are silent, which looks like an outage"}
+<- dev-b agent started at 05:19:59
+{"ts":"2026-12-01T05:20:04Z","event":"resolved","kind":"missed_logins"}
+sending 6 requests with an invalid token at 05:20:05
+{"ts":"2026-12-01T05:20:19Z","event":"alert","level":"CRITICAL","kind":"failed_logins","failures":6,"window_s":900,"by_source":{"unknown":6},"reading":"failures come from one source"}
