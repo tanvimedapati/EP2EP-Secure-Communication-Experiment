@@ -1,17 +1,22 @@
 import argparse
+import hashlib
 import ipaddress
 import json
 import os
 import re
 import ssl
+import signal
 import sys
+import threading
 import time
+from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent2"))
 
 import policy  # noqa: E402
 import sign_policy  # noqa: E402
+import tokenmap  # noqa: E402
 
 PATH_REGISTER = "/v1/vpn/directory/register"
 PATH_PEER = "/v1/vpn/directory/peer/"
@@ -22,6 +27,12 @@ NAME_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 PORT = 8451
 FRESH_S = 93600
 STATE_MODE = 0o600
+QUEUE = 1024
+HANDSHAKE_S = 10
+SAVE_S = 5
+VERIFIED_MAX = 200000
+VERIFIED = OrderedDict()
+VERIFIED_LOCK = threading.Lock()
 VALID_S = 60
 TLS_FLOOR = ssl.TLSVersion.TLSv1_2
 DATE_ISO = "%Y-%m-%dT%H:%M:%SZ"
@@ -48,16 +59,30 @@ class PolicyDenied(Exception):
 
 def load_signed(path, pubkey, required):
     try:
-        with open(path) as f:
-            obj = json.load(f)
+        with open(path, "rb") as f:
+            raw = f.read()
     except FileNotFoundError:
         if required:
             raise PolicyDenied("policy file missing")
         return None
-    except (OSError, ValueError):
+    except OSError:
+        raise PolicyDenied("policy file unreadable")
+    key = (pubkey, hashlib.sha256(raw).digest())
+    with VERIFIED_LOCK:
+        obj = VERIFIED.get(key)
+        if obj is not None:
+            VERIFIED.move_to_end(key)
+            return obj
+    try:
+        obj = json.loads(raw)
+    except ValueError:
         raise PolicyDenied("policy file unreadable")
     if not isinstance(obj, dict) or not policy.verify_signature(obj, pubkey):
         raise PolicyDenied("policy file has a bad signature")
+    with VERIFIED_LOCK:
+        VERIFIED[key] = obj
+        if len(VERIFIED) > VERIFIED_MAX:
+            VERIFIED.popitem(last=False)
     return obj
 
 
@@ -84,8 +109,11 @@ def check_policy(policy_dir, pubkey, a, b, now):
 
 class Directory:
     def __init__(self, tokens, sign_key, clock=time.time, fresh_s=FRESH_S, valid_s=VALID_S, log=None,
-                 policy_dir=None, pubkey=None, state_file=None):
+                 policy_dir=None, pubkey=None, state_file=None, save_s=0):
         self.state_file = state_file
+        self.save_s = save_s
+        self.dirty = False
+        self.tokenmap = tokenmap.TokenMap(tokens)
         self.policy_dir = policy_dir
         self.pubkey = pubkey
         self.tokens = tokens
@@ -107,17 +135,32 @@ class Directory:
     def save(self):
         if not self.state_file:
             return
+        if self.save_s:
+            self.dirty = True
+            return
+        self.write()
+
+    def write(self):
         tmp = self.state_file + ".tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, STATE_MODE)
         with os.fdopen(fd, "w") as f:
-            json.dump(self.seen, f)
+            json.dump(dict(self.seen), f)
         os.replace(tmp, self.state_file)
+
+    def flush(self):
+        if self.dirty:
+            self.dirty = False
+            self.write()
+
+    def saver(self, sleep=time.sleep):
+        while True:
+            sleep(self.save_s)
+            self.flush()
 
     def identity_for(self, auth):
         if not auth.startswith(BEARER):
             return None
-        with open(self.tokens) as f:
-            return json.load(f).get(auth[len(BEARER):])
+        return self.tokenmap.get(auth[len(BEARER):])
 
     def register(self, ident, body, source):
         try:
@@ -181,8 +224,27 @@ class Directory:
         return NOT_FOUND, {"error": "not found"}
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = QUEUE
+    tls = None
+
+    def get_request(self):
+        conn, addr = self.socket.accept()
+        return self.tls.wrap_socket(conn, server_side=True, do_handshake_on_connect=False), addr
+
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], OSError):
+            super().handle_error(request, client_address)
+
+
 def make_handler(directory):
     class H(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(HANDSHAKE_S)
+            self.request.do_handshake()
+            self.request.settimeout(None)
+            super().setup()
+
         def log_message(self, *a):
             pass
 
@@ -226,16 +288,20 @@ def main():
     a.add_argument("--policy-dir")
     a.add_argument("--policy-pubkey")
     a.add_argument("--state-file")
+    a.add_argument("--save-s", type=int, default=SAVE_S)
     o = a.parse_args()
     if bool(o.policy_dir) != bool(o.policy_pubkey):
         a.error("--policy-dir and --policy-pubkey go together")
     d = Directory(os.path.join(o.dir, "tokens.json"), o.sign_key, log=log_line,
-                  policy_dir=o.policy_dir, pubkey=o.policy_pubkey, state_file=o.state_file)
+                  policy_dir=o.policy_dir, pubkey=o.policy_pubkey, state_file=o.state_file, save_s=o.save_s)
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = TLS_FLOOR
     ctx.load_cert_chain(o.tls_cert, o.tls_key)
-    srv = ThreadingHTTPServer((o.bind, o.port), make_handler(d))
-    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv = Server((o.bind, o.port), make_handler(d))
+    srv.tls = ctx
+    if o.save_s and o.state_file:
+        threading.Thread(target=d.saver, daemon=True).start()
+        signal.signal(signal.SIGTERM, lambda *_: (d.flush(), os._exit(0)))
     log_line({"event": "listening", "port": o.port, "fresh_s": FRESH_S, "valid_s": VALID_S})
     srv.serve_forever()
 

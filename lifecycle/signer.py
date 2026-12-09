@@ -8,6 +8,10 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent2"))
+
+import tokenmap  # noqa: E402
+
 PATH = "/v1/vpn/cert"
 MAX_BODY = 16384
 BACKDATE_S = 30
@@ -17,6 +21,8 @@ DATE_ISO = "%Y-%m-%dT%H:%M:%SZ"
 BEARER = "Bearer "
 NAME_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 PORT = 8443
+QUEUE = 1024
+HANDSHAKE_S = 10
 LIFETIME_S = 360
 TLS_FLOOR = ssl.TLSVersion.TLSv1_2
 
@@ -46,6 +52,7 @@ class Signer:
         self.ca_cert = ca_cert
         self.ca_key = ca_key
         self.tokens = tokens
+        self.tokenmap = tokenmap.TokenMap(tokens)
         self.deny = deny
         self.lifetime_s = lifetime_s
         self.clock = clock
@@ -54,8 +61,7 @@ class Signer:
     def identity_for(self, auth):
         if not auth.startswith(BEARER):
             return None
-        with open(self.tokens) as f:
-            return json.load(f).get(auth[len(BEARER):])
+        return self.tokenmap.get(auth[len(BEARER):])
 
     def csr_name(self, csr_pem):
         out = run(["openssl", "req", "-verify", "-noout", "-subject", "-nameopt", "RFC2253"], csr_pem).decode()
@@ -100,8 +106,27 @@ class Signer:
         return 200, {"vpn_certificate": cert, "vpn_ca_chain": chain, "not_after": utc(end, DATE_ISO)}
 
 
+class Server(ThreadingHTTPServer):
+    request_queue_size = QUEUE
+    tls = None
+
+    def get_request(self):
+        conn, addr = self.socket.accept()
+        return self.tls.wrap_socket(conn, server_side=True, do_handshake_on_connect=False), addr
+
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], OSError):
+            super().handle_error(request, client_address)
+
+
 def make_handler(signer):
     class H(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(HANDSHAKE_S)
+            self.request.do_handshake()
+            self.request.settimeout(None)
+            super().setup()
+
         def log_message(self, *a):
             pass
 
@@ -140,8 +165,8 @@ def main():
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     ctx.minimum_version = TLS_FLOOR
     ctx.load_cert_chain(o.tls_cert, o.tls_key)
-    srv = ThreadingHTTPServer((o.bind, o.port), make_handler(s))
-    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv = Server((o.bind, o.port), make_handler(s))
+    srv.tls = ctx
     log_line({"event": "listening", "port": o.port, "lifetime_s": o.lifetime_s})
     srv.serve_forever()
 

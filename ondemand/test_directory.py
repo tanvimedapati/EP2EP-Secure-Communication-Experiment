@@ -1,9 +1,13 @@
 import json
 import os
+import socket
+import ssl
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent2"))
 
@@ -396,6 +400,121 @@ class PolicyEnforcementTest(DirectoryBase):
         plain = directory.Directory(self.tokens, self.priv, self.clock, FRESH_S, VALID_S)
         plain.handle("POST", directory.PATH_REGISTER, "Bearer " + TOK_D, json.dumps({"addr": ADDR_D}).encode(), "1.2.3.4")
         self.assertEqual(plain.handle("GET", directory.PATH_PEER + D, "Bearer " + TOK_C, b"", "1.2.3.4")[0], 200)
+
+
+    def test_repeat_lookup_verifies_once(self):
+        self.tenant()
+        calls = []
+        real = policy.verify_signature
+        policy.verify_signature = lambda *a: calls.append(a) or real(*a)
+        self.addCleanup(setattr, policy, "verify_signature", real)
+        directory.VERIFIED.clear()
+        self.ask(TOK_C, D)
+        first = len(calls)
+        self.ask(TOK_C, D)
+        self.assertEqual((first, len(calls)), (1, 1))
+
+    def test_changed_file_is_verified_again(self):
+        self.tenant()
+        self.assertEqual(self.ask(TOK_C, D)[0], 200)
+        self.put("tenant.json", {"tenant_id": "t42", "scope": "tenant", "policy_version": 2,
+                                 "denied_peers": []}, signed=False)
+        code, obj = self.ask(TOK_C, D)
+        self.assertEqual((code, obj["error"]), (403, "not allowed: policy file has a bad signature"))
+
+    def test_changed_denial_applies_at_once(self):
+        self.tenant()
+        self.assertEqual(self.ask(TOK_C, D)[0], 200)
+        self.tenant([D])
+        self.assertEqual(self.ask(TOK_C, D)[0], 403)
+
+class TokenFileTest(DirectoryBase):
+    def test_removed_token_is_refused_after_the_file_changes(self):
+        self.reg(TOK_D, ADDR_D)
+        self.assertEqual(self.ask(TOK_C, D)[0], 200)
+        self.write_tokens({TOK_D: D, TOK_X: X})
+        self.assertEqual(self.ask(TOK_C, D)[0], 401)
+
+    def test_added_token_is_accepted_after_the_file_changes(self):
+        self.write_tokens({TOK_C: C, TOK_D: D, TOK_X: X, "tok-new": "ep-n.t42.vpn.1dome"})
+        self.assertEqual(self.reg("tok-new", ADDR_C)[0], 200)
+
+
+class DeferredSaveTest(DirectoryBase):
+    def setUp(self):
+        super().setUp()
+        self.state = os.path.join(self.tmp.name, "state.json")
+        self.d = directory.Directory(self.tokens, self.priv, self.clock, FRESH_S, VALID_S, self.logs.append,
+                                     state_file=self.state, save_s=directory.SAVE_S)
+
+    def saved(self):
+        with open(self.state) as f:
+            return json.load(f)
+
+    def test_registration_is_written_at_the_flush(self):
+        self.reg(TOK_D, ADDR_D)
+        self.assertFalse(os.path.exists(self.state))
+        self.d.flush()
+        self.assertIn(D, self.saved())
+
+    def test_flush_without_a_change_writes_nothing(self):
+        self.d.flush()
+        self.assertFalse(os.path.exists(self.state))
+
+    def test_saver_flushes_after_each_wait(self):
+        self.reg(TOK_D, ADDR_D)
+        waits = []
+
+        def stop(s):
+            waits.append(s)
+            if len(waits) > 1:
+                raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.d.saver(stop)
+        self.assertEqual(waits, [directory.SAVE_S, directory.SAVE_S])
+        self.assertIn(D, self.saved())
+
+
+CLIENT_WAIT_S = 5
+
+
+class TlsServerTest(DirectoryBase):
+    def setUp(self):
+        super().setUp()
+        self.cert = os.path.join(self.tmp.name, "tls.crt")
+        key = os.path.join(self.tmp.name, "tls.key")
+        sh("openssl", "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes", "-keyout", key,
+           "-out", self.cert, "-subj", "/CN=localhost", "-days", "1", "-addext", "subjectAltName=IP:127.0.0.1")
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(self.cert, key)
+        self.srv = directory.Server(("127.0.0.1", 0), directory.make_handler(self.d))
+        self.srv.tls = ctx
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.addCleanup(self.srv.server_close)
+        self.addCleanup(self.srv.shutdown)
+        self.port = self.srv.server_address[1]
+        self.reg(TOK_D, ADDR_D)
+
+    def get(self, token, peer):
+        req = urllib.request.Request("https://127.0.0.1:%d%s%s" % (self.port, directory.PATH_PEER, peer),
+                                     headers={"Authorization": "Bearer " + token})
+        ctx = ssl.create_default_context(cafile=self.cert)
+        with urllib.request.urlopen(req, timeout=CLIENT_WAIT_S, context=ctx) as r:
+            return r.status, json.loads(r.read())
+
+    def test_lookup_over_tls(self):
+        code, obj = self.get(TOK_C, D)
+        self.assertEqual((code, obj["addr"]), (200, ADDR_D))
+
+    def test_a_stalled_client_does_not_block_others(self):
+        stalled = socket.create_connection(("127.0.0.1", self.port))
+        self.addCleanup(stalled.close)
+        self.assertEqual(self.get(TOK_C, D)[0], 200)
+
+    def test_a_client_that_drops_the_handshake_is_survived(self):
+        socket.create_connection(("127.0.0.1", self.port)).close()
+        self.assertEqual(self.get(TOK_C, D)[0], 200)
 
 
 if __name__ == "__main__":
