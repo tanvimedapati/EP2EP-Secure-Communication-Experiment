@@ -13,12 +13,14 @@ CERT_PORT=8443
 PROTECTED=""
 SWEEP_S=15
 IDLE_S=0
+REAUTH=4h
+DPD=5m
 NEED="id addr token_file base ca pubkey"
 while [ $# -gt 0 ]; do
   case "$1" in
     --id) ID=$2;; --addr) ADDR=$2;; --token-file) TOKEN_FILE=$2;; --base) BASE=$2;;
     --ca) CA=$2;; --pubkey) PUBKEY=$2;; --prefix) PREFIX=$2;; --proto) PROTO=$2;;
-    --swanctl-dir) SWANCTL_DIR=$2;; --unit-dir) UNIT_DIR=$2;; --protected) PROTECTED=$2;; --cert-url) CERT_URL=$2;; --sweep-s) SWEEP_S=$2;; --idle-s) IDLE_S=$2;; --charon-unit) CHARON_UNIT=$2;;
+    --swanctl-dir) SWANCTL_DIR=$2;; --unit-dir) UNIT_DIR=$2;; --protected) PROTECTED=$2;; --cert-url) CERT_URL=$2;; --sweep-s) SWEEP_S=$2;; --idle-s) IDLE_S=$2;; --reauth-time) REAUTH=$2;; --dpd-delay) DPD=$2;; --charon-unit) CHARON_UNIT=$2;;
     *) echo "unknown option $1" >&2; exit 2;;
   esac
   shift 2
@@ -38,8 +40,8 @@ cat > "$CONF" <<C
 connections {
     onedome-any {
         version = 2
-        dpd_delay = 10s
-        reauth_time = 2m
+        dpd_delay = $DPD
+        reauth_time = $REAUTH
         proposals = aes256gcm16-prfsha384-ecp384-ke1_mlkem768
         local {
             auth = pubkey
@@ -70,7 +72,7 @@ After=$CHARON_UNIT network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/bin/python3 $PREFIX/ondemand/connector.py serve --id $ID --addr $ADDR --base $BASE --token-file $TOKEN_FILE --ca $CA --trust $CA --pubkey $PUBKEY ${PROTO:+--proto $PROTO}
+ExecStart=/usr/bin/python3 $PREFIX/ondemand/connector.py serve --id $ID --addr $ADDR --base $BASE --token-file $TOKEN_FILE --ca $CA --trust $CA --pubkey $PUBKEY ${PROTO:+--proto $PROTO} --reauth-time $REAUTH --dpd-delay $DPD
 Restart=always
 RestartSec=5
 
@@ -92,7 +94,7 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 C
-COMMON="--id $ID --addr $ADDR --base $BASE --token-file $TOKEN_FILE --ca $CA --trust $CA --pubkey $PUBKEY ${PROTO:+--proto $PROTO}"
+COMMON="--id $ID --addr $ADDR --base $BASE --token-file $TOKEN_FILE --ca $CA --trust $CA --pubkey $PUBKEY ${PROTO:+--proto $PROTO} --reauth-time $REAUTH --dpd-delay $DPD"
 if [ -n "$PROTECTED" ]; then
 cat > "$UNIT_DIR/$FLOW_UNIT.service" <<C
 [Unit]

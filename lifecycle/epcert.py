@@ -2,6 +2,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import shlex
 import ssl
 import subprocess
@@ -10,7 +11,10 @@ import time
 import urllib.error
 import urllib.request
 
-import der
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent2"))
+
+import backoff  # noqa: E402
+import der  # noqa: E402
 
 PKI = "pki"
 KEY_BITS = "384"
@@ -18,7 +22,6 @@ DN_BASE = "C=IN, O=1DOME Lab, CN="
 REQ_TIMEOUT_S = 20
 CMD_TIMEOUT_S = 20
 CHECK_S = 5
-RETRY_S = 10
 RENEW_FRACTION = 0.667
 LOAD_CMD = "swanctl --load-creds --clear"
 DATE_ISO = "%Y-%m-%dT%H:%M:%SZ"
@@ -123,10 +126,16 @@ class Endpoint:
         say("cert_installed", id=self.ident, not_after=body["not_after"], fingerprint=finger(body["vpn_certificate"]))
         return True
 
-    def loop(self, stop=lambda: False, sleep=time.sleep, clock=time.time):
+    def loop(self, stop=lambda: False, sleep=time.sleep, clock=time.time, rand=random.random):
+        failures = 0
         while not stop():
             if self.needs(clock()):
-                sleep(CHECK_S if self.renew() else RETRY_S)
+                if self.renew():
+                    failures = 0
+                    sleep(CHECK_S)
+                else:
+                    failures += 1
+                    sleep(backoff.wait_s(failures, rand))
             else:
                 sleep(CHECK_S)
 

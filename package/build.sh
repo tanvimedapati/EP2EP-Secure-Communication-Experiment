@@ -11,7 +11,7 @@ cp "$HERE/$NAME/install.sh" "$STAGE/$NAME/"
 for f in connector.py flow.py guard.py policy.py updown.sh; do
   [ ! -f "$ROOT/ondemand/$f" ] || cp "$ROOT/ondemand/$f" "$STAGE/$NAME/ondemand/"
 done
-for f in policy.py sign_policy.py vici_min.py; do
+for f in backoff.py policy.py vici_min.py; do
   cp "$ROOT/agent2/$f" "$STAGE/$NAME/agent2/"
 done
 cp -r "$ROOT/agent2/vendor" "$STAGE/$NAME/agent2/"

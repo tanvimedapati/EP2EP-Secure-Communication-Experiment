@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent2"))
 
+import backoff
 import connector
 import guard
 import sign_policy
@@ -202,6 +203,24 @@ class ShapeTest(unittest.TestCase):
 
     def test_one_identity_with_two_peers_gets_different_names(self):
         self.assertNotEqual(connector.conn_name(ME, PEER), connector.conn_name(ME, "ep-z.t42.vpn.1dome"))
+
+    def test_reauthentication_is_hours_not_minutes(self):
+        self.assertEqual(connector.REAUTH_TIME, "4h")
+        body = connector.conn_for(ME, OWN, PEER, THEIRS, PROTO, PEM)[connector.conn_name(ME, PEER)]
+        self.assertEqual(body["reauth_time"], connector.REAUTH_TIME)
+
+    def test_dead_peer_check_is_minutes_not_seconds(self):
+        self.assertEqual(connector.DPD_DELAY, "5m")
+        body = connector.conn_for(ME, OWN, PEER, THEIRS, PROTO, PEM)[connector.conn_name(ME, PEER)]
+        self.assertEqual(body["dpd_delay"], connector.DPD_DELAY)
+
+    def test_dead_peer_check_can_be_set(self):
+        body = connector.conn_for(ME, OWN, PEER, THEIRS, PROTO, PEM, dpd="10m")[connector.conn_name(ME, PEER)]
+        self.assertEqual(body["dpd_delay"], "10m")
+
+    def test_reauthentication_time_can_be_set(self):
+        body = connector.conn_for(ME, OWN, PEER, THEIRS, PROTO, PEM, reauth="8h")[connector.conn_name(ME, PEER)]
+        self.assertEqual(body["reauth_time"], "8h")
 
     def test_post_quantum_exchange(self):
         body = connector.conn_for(ME, OWN, PEER, THEIRS, PROTO, PEM)[connector.conn_name(ME, PEER)]
@@ -443,7 +462,7 @@ class ServeTest(Base):
 
     def test_refusal_retries_sooner(self):
         waits, events = self.loop([(401, {"error": "bad token"}), (200, {})], 2)
-        self.assertEqual(waits, [connector.RETRY_S, connector.REG_S])
+        self.assertEqual(waits, [backoff.wait_s(1, lambda: 0.5), connector.REG_S])
         self.assertEqual(events[0]["event"], "error")
 
     def test_network_error_retries_sooner(self):
@@ -457,9 +476,41 @@ class ServeTest(Base):
             waits.append(s)
             count["n"] += 1
 
-        connector.serve(self.cfg, sleep=sleep, stop=lambda: count["n"] >= 1, out=events.append, send=boom, fw=FakeFw())
-        self.assertEqual(waits, [connector.RETRY_S])
+        connector.serve(self.cfg, sleep=sleep, stop=lambda: count["n"] >= 1, out=events.append, send=boom, fw=FakeFw(), rand=lambda: 0.5)
+        self.assertEqual(waits, [backoff.wait_s(1, lambda: 0.5)])
         self.assertIn("down", events[0]["error"])
+
+    def fail_waits(self, rounds, rand=lambda: 1.0):
+        waits = []
+        connector.serve(self.cfg, sleep=waits.append, stop=lambda: len(waits) >= rounds, out=lambda r: None,
+                        send=lambda *a, **k: (500, {}), fw=FakeFw(), rand=rand)
+        return waits
+
+    def test_repeated_failures_wait_longer_each_time(self):
+        waits = self.fail_waits(4)
+        self.assertEqual(waits, [backoff.BASE_S * backoff.FACTOR ** i for i in range(4)])
+
+    def test_failure_wait_stops_growing_at_the_cap(self):
+        self.assertEqual(self.fail_waits(30)[-1], backoff.MAX_S)
+
+    def test_failure_wait_is_spread(self):
+        low = self.fail_waits(3, rand=lambda: 0.0)
+        high = self.fail_waits(3, rand=lambda: 1.0)
+        self.assertTrue(all(a < b for a, b in zip(low, high)))
+
+    def test_success_resets_the_failure_count(self):
+        results = iter([(500, {}), (500, {}), (200, {}), (500, {})])
+        waits = []
+        connector.serve(self.cfg, sleep=waits.append, stop=lambda: len(waits) >= 4, out=lambda r: None,
+                        send=lambda *a, **k: next(results), fw=FakeFw(), rand=lambda: 1.0)
+        self.assertEqual((waits[0], waits[1]), (backoff.BASE_S, backoff.BASE_S * backoff.FACTOR))
+        self.assertEqual(waits[3], backoff.BASE_S)
+
+    def test_error_event_says_when_it_will_retry(self):
+        events = []
+        connector.serve(self.cfg, sleep=lambda s: None, stop=lambda: len(events) >= 1, out=events.append,
+                        send=lambda *a, **k: (500, {}), fw=FakeFw(), rand=lambda: 1.0)
+        self.assertEqual(events[0]["retry_in_s"], backoff.BASE_S)
 
     def wait_for(self, rand):
         waits = []

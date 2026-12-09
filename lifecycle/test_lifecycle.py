@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 import epcert
+import backoff
 import signer
 
 LIFE_S = 360
@@ -175,8 +176,16 @@ class EndpointTest(Env):
             n["i"] += 1
             return n["i"] > 2
 
-        e.loop(stop=stop, sleep=sleeps.append, clock=lambda: NOW)
-        self.assertEqual(sleeps, [epcert.RETRY_S] * 2)
+        e.loop(stop=stop, sleep=sleeps.append, clock=lambda: NOW, rand=lambda: 1.0)
+        self.assertEqual(sleeps, [backoff.BASE_S, backoff.BASE_S * backoff.FACTOR])
+
+    def test_loop_forgets_failures_after_a_renewal(self):
+        e = self.ep()
+        results = iter([False, False, True, False])
+        e.renew = lambda: next(results)
+        sleeps = []
+        e.loop(stop=lambda: len(sleeps) >= 4, sleep=sleeps.append, clock=lambda: NOW, rand=lambda: 1.0)
+        self.assertEqual(sleeps, [backoff.BASE_S, backoff.BASE_S * backoff.FACTOR, epcert.CHECK_S, backoff.BASE_S])
 
     def test_load_command_failure_is_not_hidden(self):
         e = self.ep()

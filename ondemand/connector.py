@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "agent2"))
 
 import guard  # noqa: E402
+import backoff  # noqa: E402
 import policy  # noqa: E402
 import vici_min  # noqa: E402
 
@@ -26,14 +27,13 @@ JSON_TYPE = "application/json"
 TIMEOUT_S = 10
 REG_S = 21600
 REG_SPREAD = 0.1
-RETRY_S = 10
 OK = 200
 FORBIDDEN = 403
 IKE_VERSION = "2"
 AUTH = "pubkey"
 MODE = "transport"
-DPD_DELAY = "10s"
-REAUTH_TIME = "2m"
+DPD_DELAY = "5m"
+REAUTH_TIME = "4h"
 PROPOSALS = "aes256gcm16-prfsha384-ecp384-ke1_mlkem768"
 ESP_PROPOSALS = "aes256gcm16-ecp384-ke1_mlkem768"
 CONN_PREFIX = "od-"
@@ -131,11 +131,11 @@ def conn_name(me, peer):
     return "%s%s-%s" % (CONN_PREFIX, me, peer)
 
 
-def conn_for(me, own, peer, peer_addr, proto, ca_pem):
+def conn_for(me, own, peer, peer_addr, proto, ca_pem, reauth=REAUTH_TIME, dpd=DPD_DELAY):
     return {conn_name(me, peer): {
         "version": IKE_VERSION,
-        "dpd_delay": DPD_DELAY,
-        "reauth_time": REAUTH_TIME,
+        "dpd_delay": dpd,
+        "reauth_time": reauth,
         "local_addrs": [own],
         "remote_addrs": [peer_addr],
         "proposals": [PROPOSALS],
@@ -169,7 +169,7 @@ def open_tunnel(cfg, peer, now, ask=ask, connect=vici_min.Client, fw=guard):
             up = is_up(c.session, name)
             if up and is_loaded(c.session, name):
                 return name, addr, False
-            c.session.load_conn(conn_for(cfg["id"], cfg["addr"], peer, addr, cfg["proto"], cfg["ca_pem"]))
+            c.session.load_conn(conn_for(cfg["id"], cfg["addr"], peer, addr, cfg["proto"], cfg["ca_pem"], cfg.get("reauth", REAUTH_TIME), cfg.get("dpd", DPD_DELAY)))
             if up:
                 return name, addr, False
             for _ in c.session.initiate({"child": CHILD, "ike": name}):
@@ -206,14 +206,17 @@ def serve(cfg, sleep=time.sleep, stop=lambda: False, out=log, send=call, fw=guar
         fw.ensure(cfg["proto"])
     except guard.GuardError as e:
         raise PeerError("firewall: %s" % e)
+    failures = 0
     while not stop():
         try:
             register(cfg, send)
             out({"event": "registered", "addr": cfg["addr"]})
             wait = REG_S * (1 - REG_SPREAD + 2 * REG_SPREAD * rand())
+            failures = 0
         except (PeerError,) + NET_ERRORS as e:
-            out({"event": "error", "error": str(e)})
-            wait = RETRY_S
+            failures += 1
+            wait = backoff.wait_s(failures, rand)
+            out({"event": "error", "error": str(e), "retry_in_s": round(wait, 1)})
         sleep(wait)
 
 
@@ -226,6 +229,8 @@ def add_args(a):
     a.add_argument("--trust", required=True)
     a.add_argument("--pubkey", required=True)
     a.add_argument("--proto", default="")
+    a.add_argument("--reauth-time", default=REAUTH_TIME)
+    a.add_argument("--dpd-delay", default=DPD_DELAY)
     a.add_argument("--vici", default=vici_min.VICI_SOCKET)
 
 
@@ -235,7 +240,7 @@ def load_cfg(o):
     with open(o.trust) as f:
         ca_pem = f.read()
     return {"id": o.id, "addr": o.addr, "base": o.base, "token": token, "ca": o.ca, "ca_pem": ca_pem,
-            "pubkey": o.pubkey, "proto": o.proto, "vici": o.vici}
+            "pubkey": o.pubkey, "proto": o.proto, "vici": o.vici, "reauth": o.reauth_time, "dpd": o.dpd_delay}
 
 
 def main(argv=None):
