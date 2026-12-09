@@ -1,0 +1,58 @@
+SIZING TESTS 5, 6 AND 7, 09/12/2026
+===================================
+Machine: tanvi-vm, 8 vCPU Intel Core (Broadwell, IBRS) KVM, 31 GB RAM, kernel 6.8.0-147, python 3.12.3.
+Client and directory run on the same machine, over loopback: no network delay is included. Each run started its own
+directory on its own port from a scratch control-plane folder (the live lab was not used).
+Raw output of every run: test5-sweep.txt, test6-million.txt, test7-reuse.txt, sizing.txt (this folder).
+Scripts: ondemand/tests-live/sizing_tests.py (tests) and size.py (model). Run: sizing_tests.py sweep|reuse|million --cp <control-plane folder>.
+
+TEST 5  Policy re-check (sweep) cost per open tunnel
+  The endpoint asks the directory about every open tunnel, one after the other, every 15 s.
+  Measured with the real flow.sweep() and connector.ask():
+    tunnels   sweep time    per tunnel   directory CPU per lookup
+         1        0.14 s      142 ms        80.0 ms (first call, cold)
+        10        0.39 s       39 ms        12.0 ms
+       100        3.77 s       38 ms        11.9 ms
+       500       16.99 s       34 ms        11.4 ms   does NOT fit in 15 s
+      1000       29.74 s       30 ms        11.2 ms   takes 2.0x the interval
+  Finding: one endpoint can re-check about 500 tunnels in 15 s at best. With real network delay each lookup
+  costs several round trips more (estimate, not measured), so the limit would be lower.
+
+TEST 6  One directory holding 1,000,000 endpoints (synthetic identities, tokens and entries)
+  start-up (read 1M entries, open port): 3.4 s
+  memory: 455 MB at start, 644 MB after lookups, 756 MB at the end (about 790 bytes per endpoint)
+  lookup latency at 1M entries: p50 14-17 ms, p99 24-34 ms; directory CPU 11.5 ms per lookup (same as at 2,000 entries)
+  Stalls (background lookups running at the same time):
+    first request after start (loads the token file): 1,484 ms
+    whole state file rewrite (every save interval while anything changed): p99 527 ms, worst 1,121 ms
+    one token added (the whole token file is read again): worst 1,688 ms
+  Writing the 1M-entry state file takes 5.8 s, reading it 2.7 s (separate process).
+  Finding: per-lookup cost does not grow with the number of endpoints. The whole-file writes and token reloads
+  stall every lookup for 1-2 s at 1M, and would stall about 10-17 s at 10M.
+
+TEST 7  Does connection reuse cut the cost of a lookup? (2,000 lookups per row)
+                              1 thread                         8 threads
+    A new connection (now)    11.3 ms CPU, 34 ms latency       10.3 ms CPU, 33 ms latency
+    B TLS session resumption   6.6 ms CPU,  8 ms latency        8.9 ms CPU, 32 ms latency
+    C keep-alive               5.9 ms CPU, 64 ms latency        4.6 ms CPU, 45 ms latency
+  Resumption worked: 3,950 of the lookups reused a saved session.
+  Finding: resumption cuts directory CPU per lookup by 42% on one thread (14% at 8 threads); keep-alive by 48-55%.
+  The 64 ms latency in row C is higher than A: cause not investigated (possibly the HTTP server writing headers
+  and body separately); do not quote row C latency.
+  The directory speaks HTTP/1.0 today, so keep-alive needs a server change; resumption needs only the client to keep the session.
+
+WHAT CHANGES IN THE SIZING MODEL (sizing.txt)
+  1. The model counted only lookups made when tunnels open. The policy re-check makes one lookup per open tunnel
+     per pass. With 1M endpoints and 2 open tunnels each, every 15 s: 133,333 lookups/s = 1,520 cores =
+     273 machines (minimum) to 477 (comfortable) of 8 vCPU. At 5 tunnels: 680 to 1,189 machines.
+     Every 300 s: 15 to 25 machines (2 tunnels), 35 to 61 (5 tunnels). With session resumption: 9 to 15 and 21 to 36.
+  2. Memory per endpoint is about 790 bytes (was 462): 0.7 GB per million endpoints per directory copy.
+  3. A full state write is 5.8 s per million (was 5.1) and stalls lookups for 1-2 s per million.
+  4. Opens and registrations alone: 1M endpoints need 2 directory machines, 2 signer machines (unchanged).
+
+LIMITS OF THESE RESULTS (do not claim more)
+  - One VM, loopback, no WAN delay, one directory process; identities and tokens are synthetic.
+  - The number of open tunnels per endpoint (2 and 5) is an assumption, not a measurement.
+  - The re-check time per tunnel (about 30 ms) is the loopback figure; on a real network it is higher.
+  - Not tested: several directory copies and how they stay consistent, a real HSM signer, a long soak run,
+    the combined load on the four-machine lab.

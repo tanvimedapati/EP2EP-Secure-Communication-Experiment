@@ -1,0 +1,12 @@
+machine: tanvi-vm | 8 vCPU | Intel Core Processor (Broadwell, IBRS) | 31 GB RAM | kernel 6.8.0-147-generic | python 3.12.3
+started: 2026-12-09 05:13:59 UTC
+command: sizing_tests.py sweep --cp /tmp/claude-1000/-home-ubuntu/6558bbd0-877d-471d-86bd-bc0657c6063c/scratchpad/scale/cp
+TEST 5: policy re-check (sweep) cost per open tunnel
+what it does: flow.sweep() asks the directory once per open tunnel, one after the other, as the endpoint does every 15 s
+tunnels 1     sweep took    0.14 s |  142.2 ms per tunnel | directory CPU   0.08 s ( 80.0 ms per lookup) | fits in 15 s: yes
+tunnels 10    sweep took    0.39 s |   39.1 ms per tunnel | directory CPU   0.12 s ( 12.0 ms per lookup) | fits in 15 s: yes
+tunnels 100   sweep took    3.77 s |   37.7 ms per tunnel | directory CPU   1.19 s ( 11.9 ms per lookup) | fits in 15 s: yes
+tunnels 500   sweep took   16.99 s |   34.0 ms per tunnel | directory CPU   5.68 s ( 11.4 ms per lookup) | fits in 15 s: NO, 1.1x too long
+tunnels 1000  sweep took   29.74 s |   29.7 ms per tunnel | directory CPU  11.18 s ( 11.2 ms per lookup) | fits in 15 s: NO, 2.0x too long
+largest sweep that fits in 15 s at the measured speed: about 504 tunnels per endpoint
+finished: 2026-12-09 05:14:50 UTC

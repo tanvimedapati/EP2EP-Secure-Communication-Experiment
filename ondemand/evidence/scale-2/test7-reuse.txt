@@ -1,0 +1,13 @@
+machine: tanvi-vm | 8 vCPU | Intel Core Processor (Broadwell, IBRS) | 31 GB RAM | kernel 6.8.0-147-generic | python 3.12.3
+started: 2026-12-09 05:14:54 UTC
+command: sizing_tests.py reuse --cp /tmp/claude-1000/-home-ubuntu/6558bbd0-877d-471d-86bd-bc0657c6063c/scratchpad/scale/cp
+TEST 7: does connection reuse cut the cost of a lookup?
+modes: A new TLS connection per lookup (as the connector does now); B TLS session resumption; C keep-alive (one connection, many lookups; needs HTTP/1.1, the directory speaks HTTP/1.0 today)
+A new connection       threads 1 | latency                            n=2000  p50    34.3  p95    41.9  p99    54.6  max   126.7 ms | 34 lookups/s | directory CPU 11.3 ms per lookup
+B session resumption   threads 1 | latency                            n=2000  p50     7.6  p95     9.6  p99    17.1  max    24.9 ms | 131 lookups/s | directory CPU 6.6 ms per lookup
+C keep-alive           threads 1 | latency                            n=2000  p50    63.9  p95    70.0  p99    83.0  max   112.3 ms | 17 lookups/s | directory CPU 5.9 ms per lookup
+A new connection       threads 8 | latency                            n=2000  p50    32.9  p95    52.0  p99    61.5  max    70.9 ms | 235 lookups/s | directory CPU 10.3 ms per lookup
+B session resumption   threads 8 | latency                            n=2000  p50    32.2  p95    47.1  p99    58.0  max    75.3 ms | 242 lookups/s | directory CPU 8.9 ms per lookup
+C keep-alive           threads 8 | latency                            n=2000  p50    45.0  p95    48.0  p99    50.1  max    61.3 ms | 175 lookups/s | directory CPU 4.6 ms per lookup
+mode B connections that really resumed the TLS session: 3950 of the lookups that had a saved session
+finished: 2026-12-09 05:18:32 UTC

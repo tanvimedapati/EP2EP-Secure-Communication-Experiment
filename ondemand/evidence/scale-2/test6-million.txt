@@ -1,0 +1,20 @@
+machine: tanvi-vm | 8 vCPU | Intel Core Processor (Broadwell, IBRS) | 31 GB RAM | kernel 6.8.0-147-generic | python 3.12.3
+started: 2026-12-09 05:18:41 UTC
+command: sizing_tests.py million --cp /tmp/claude-1000/-home-ubuntu/6558bbd0-877d-471d-86bd-bc0657c6063c/scratchpad/scale/cp --work /tmp/sizing-work
+TEST 6: one directory holding 1000000 endpoints
+built 1000000 endpoints: tokens file 60 MB, state file 97 MB, in 11 s
+start-up (read 1000000 entries and open the port): 3.4 s | memory after start 455 MB (477 bytes per endpoint)
+lookup latency, 1M entries         n=1000  p50    17.0  p95    20.5  p99    33.7  max  1484.3 ms | threads 1 | ok 1000 of 1000 | 53 lookups/s | directory CPU 11.5 ms per lookup
+lookup latency, 1M entries         n=1000  p50    13.9  p95    20.1  p99    24.4  max    32.9 ms | threads 4 | ok 1000 of 1000 | 274 lookups/s | directory CPU 7.6 ms per lookup
+memory after lookups 644 MB
+one registration sent at t+5 s; the directory now rewrites its whole state file (save interval 5 s)
+token file changed at t+20 s (one enrolment); the directory re-reads all 1000000 tokens on the next request
+background lookups while this happened: 7030
+  before the state write           n=1280  p50    15.6  p95    20.8  p99    23.7  max    37.5 ms
+  during the state write window (15 s) n=1711  p50    18.8  p95    28.1  p99   527.3  max  1121.4 ms
+  after the token file changed (20 s) n=4039  p50    17.1  p95    25.1  p99    64.6  max  1687.8 ms
+slowest single lookup: 1688 ms, started t+22.0 s
+memory at end 756 MB
+reading the state file back takes 3.5 s (1000000 entries)
+finished: 2026-12-09 05:20:02 UTC
+extra check, in a separate process: reading the 1M-entry state file 2.7 s, writing it 5.8 s (the directory does this whole write every save interval while anything changed)
