@@ -1,0 +1,30 @@
+machine: tanvi-vm | 8 vCPU Intel Core (Broadwell) KVM | 31 GB RAM | kernel 6.8.0-147-generic
+lab: ~/vikas (Vikas's lab, all endpoints in network namespaces on this one VM, no network delay)
+started: 2026-12-09 05:25:09 UTC
+command: python3 ondemand/tests-live/open_cold.py 15 (run from ~/vikas)
+1 {"detect_to_lookup_ms": 12, "lookup_ms": 55, "lookup_to_ike_ms": 18, "ike_handshake_ms": 214, "wait_for_retransmit_ms": 763, "first_data_to_done_ms": 1, "total_ms": 1063, "open_ms": 299}
+2 {"detect_to_lookup_ms": 9, "lookup_ms": 55, "lookup_to_ike_ms": 14, "ike_handshake_ms": 53, "wait_for_retransmit_ms": 893, "first_data_to_done_ms": 1, "total_ms": 1025, "open_ms": 131}
+3 {"detect_to_lookup_ms": 8, "lookup_ms": 53, "lookup_to_ike_ms": 12, "ike_handshake_ms": 52, "wait_for_retransmit_ms": 893, "first_data_to_done_ms": 1, "total_ms": 1018, "open_ms": 125}
+4 {"detect_to_lookup_ms": 9, "lookup_ms": 49, "lookup_to_ike_ms": 10, "ike_handshake_ms": 50, "wait_for_retransmit_ms": 908, "first_data_to_done_ms": 0, "total_ms": 1026, "open_ms": 118}
+5 {"detect_to_lookup_ms": 8, "lookup_ms": 53, "lookup_to_ike_ms": 11, "ike_handshake_ms": 61, "wait_for_retransmit_ms": 901, "first_data_to_done_ms": 0, "total_ms": 1035, "open_ms": 133}
+6 {"detect_to_lookup_ms": 5, "lookup_ms": 43, "lookup_to_ike_ms": 11, "ike_handshake_ms": 63, "wait_for_retransmit_ms": 884, "first_data_to_done_ms": 0, "total_ms": 1007, "open_ms": 122}
+7 {"detect_to_lookup_ms": 8, "lookup_ms": 52, "lookup_to_ike_ms": 12, "ike_handshake_ms": 62, "wait_for_retransmit_ms": 896, "first_data_to_done_ms": 0, "total_ms": 1030, "open_ms": 134}
+8 {"detect_to_lookup_ms": 8, "lookup_ms": 48, "lookup_to_ike_ms": 12, "ike_handshake_ms": 62, "wait_for_retransmit_ms": 907, "first_data_to_done_ms": 0, "total_ms": 1038, "open_ms": 130}
+9 {"detect_to_lookup_ms": 7, "lookup_ms": 45, "lookup_to_ike_ms": 10, "ike_handshake_ms": 59, "wait_for_retransmit_ms": 916, "first_data_to_done_ms": 0, "total_ms": 1037, "open_ms": 121}
+10 {"detect_to_lookup_ms": 11, "lookup_ms": 56, "lookup_to_ike_ms": 10, "ike_handshake_ms": 62, "wait_for_retransmit_ms": 887, "first_data_to_done_ms": 0, "total_ms": 1027, "open_ms": 140}
+11 {"detect_to_lookup_ms": 8, "lookup_ms": 53, "lookup_to_ike_ms": 12, "ike_handshake_ms": 61, "wait_for_retransmit_ms": 886, "first_data_to_done_ms": 0, "total_ms": 1021, "open_ms": 135}
+12 {"detect_to_lookup_ms": 7, "lookup_ms": 52, "lookup_to_ike_ms": 11, "ike_handshake_ms": 49, "wait_for_retransmit_ms": 940, "first_data_to_done_ms": 0, "total_ms": 1060, "open_ms": 119}
+13 {"detect_to_lookup_ms": 8, "lookup_ms": 59, "lookup_to_ike_ms": 10, "ike_handshake_ms": 38, "wait_for_retransmit_ms": 903, "first_data_to_done_ms": 1, "total_ms": 1018, "open_ms": 114}
+14 {"detect_to_lookup_ms": 8, "lookup_ms": 53, "lookup_to_ike_ms": 12, "ike_handshake_ms": 61, "wait_for_retransmit_ms": 878, "first_data_to_done_ms": 0, "total_ms": 1012, "open_ms": 133}
+15 {"detect_to_lookup_ms": 8, "lookup_ms": 52, "lookup_to_ike_ms": 12, "ike_handshake_ms": 64, "wait_for_retransmit_ms": 888, "first_data_to_done_ms": 1, "total_ms": 1024, "open_ms": 136}
+
+rounds read: 15 of 15
+detect_to_lookup_ms      median      8 ms   min      5   max     12
+lookup_ms                median     53 ms   min     43   max     59
+lookup_to_ike_ms         median     12 ms   min     10   max     18
+ike_handshake_ms         median     61 ms   min     38   max    214
+wait_for_retransmit_ms   median    893 ms   min    763   max    940
+first_data_to_done_ms    median      0 ms   min      0   max      1
+total_ms                 median   1026 ms   min   1007   max   1063
+open_ms                  median    131 ms   min    114   max    299
+finished: 2026-12-09 05:27:11 UTC

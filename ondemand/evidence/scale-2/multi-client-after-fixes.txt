@@ -1,0 +1,7 @@
+machine: tanvi-vm | 8 vCPU Intel Core (Broadwell) KVM | 31 GB RAM | kernel 6.8.0-147-generic
+started: 2026-12-09 05:28:17 UTC
+what: 3 client programs, 16 requests at a time each, all hitting one isolated directory (lookups) or signer (certificates) at once; scale_multi.py
+lookup   clients=3 x c=16  ok=9000 err=0  total 168.3/s  p50 261 ms  worst p99 574 ms
+cert     clients=3 x c=16  ok=900 err=0  total 49.8/s  p50 455 ms  worst p99 564 ms
+finished: 2026-12-09 05:29:28 UTC
+note: the server CPU column was removed because the script watched the wrong process id

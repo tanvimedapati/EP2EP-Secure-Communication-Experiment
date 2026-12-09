@@ -1,0 +1,14 @@
+machine: tanvi-vm | 8 vCPU
+started: 2026-12-09 05:30:51 UTC
+register  register   c=8   n=2000  ok=2000  err=0      262.1/s   ms p50    29.6  p95    42.5  p99    51.0  max    68.2
+          server CPU (including child programs) 13.10 s for 2000 requests = 6.5 ms per request
+lookup    lookup     c=8   n=2000  ok=2000  err=0      184.7/s   ms p50    41.2  p95    72.8  p99    94.9  max   198.4
+          server CPU (including child programs) 36.95 s for 2000 requests = 18.5 ms per request
+cert      cert       c=8   n=200   ok=200   err=0      110.1/s   ms p50    69.8  p95    92.0  p99   119.0  max   119.7
+          server CPU (including child programs) 9.59 s for 200 requests = 48.0 ms per request
+finished: 2026-12-09 05:31:20 UTC
+
+notes on this file (added after the run):
+- A first run without the CPU of child programs gave lookup 8.9 ms and certificate 7.2 ms: the certificate figure was wrong because the signer starts child programs for the signing work, so child CPU is now counted.
+- Lookup CPU varied between runs from 5.9 ms to 18.5 ms per request. The directory starts the openssl program once to check each policy file the first time it sees it; later requests use a cache. The sizing model uses 11.4 ms, which sits inside this range.
+- Certificate CPU was 48.0 ms here and 70.8 ms in the earlier measurement; the model keeps the larger value.

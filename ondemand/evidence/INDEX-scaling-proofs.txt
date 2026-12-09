@@ -1,0 +1,19 @@
+WHERE THE PROOF FILES ARE (all under ondemand/evidence/, dates are 2026)
+scale-1/  08/12 and 09/12 runs on tanvi-vm (8 vCPU Broadwell KVM, 31 GB RAM)
+  control-plane-before-fixes.txt         directory and signer under load, before the fixes (failures, 27 s worst lookup)
+  control-plane-after-fixes.txt          the same test after the fixes (no failures)
+  multi-client-competing.txt             early competing-clients run with failures and crashes; kept for history only
+  retry-storm-backoff-simulation.txt     100,000 endpoints, fixed retry against backoff (simulation, rerun 09/12)
+  sizing-model-first-version.txt         the first sizing model output (superseded by scale-2/sizing.txt)
+scale-2/  09/12 runs
+  cpu-per-request.txt                    CPU per register, lookup and certificate request, with notes
+  multi-client-after-fixes.txt           3 competing clients, no failures
+  open-cold-vikas-lab.txt                15 cold tunnel opens, time of every stage (Vikas lab, one VM)
+  four-machine-cross-openings.txt        10 cross openings on dev-a, dev-b, dev-tanvi-1, dev-tanvi-2, with the failed first attempt and the fix
+  test5-sweep.txt                        policy re-check cost per tunnel
+  test6-million.txt                      a directory with 1,000,000 endpoints
+  test7-reuse.txt                        TLS session resumption and keep-alive
+  sizing.txt                             sizing model output for 1 and 10 million endpoints
+  RESULTS.txt                            written summary of tests 5 to 7
+NOT KEPT: raw output of the 1,000-tunnel endpoint test on dev-tanvi-2 (08/12). Re-run tests-live/endpoint_rig.sh before quoting it.
+Scripts: ondemand/tests-live/ (sizing_tests.py, size.py, open_cold.py, cpu_per_request.py, scale_cp.py, scale_multi.py, watcher_load.py, backoff_sim.py, endpoint_rig.sh)

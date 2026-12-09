@@ -1,0 +1,42 @@
+lookup   clients=1 x c=16  ok=3000 err=0  total 70.2/s  p50 210 ms  worst p99 256 ms  server cpu 89% of a core
+lookup   clients=2 x c=16  ok=5495 err=505  total 68.3/s  p50 416 ms  worst p99 467 ms  server cpu 82% of a core
+Traceback (most recent call last):
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 138, in <module>
+    main()
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 126, in main
+    line("lookup", lv, res, wall)
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 71, in line
+    print("%-10s c=%-3d n=%-5d ok=%-5d err=%-4d %7.1f/s   ms p50 %7.1f  p95 %7.1f  p99 %7.1f  max %7.1f" % (
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 138, in <module>
+    main()
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 126, in main
+    line("lookup", lv, res, wall)
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 71, in line
+    print("%-10s c=%-3d n=%-5d ok=%-5d err=%-4d %7.1f/s   ms p50 %7.1f  p95 %7.1f  p99 %7.1f  max %7.1f" % (
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 138, in <module>
+    main()
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 126, in main
+    line("lookup", lv, res, wall)
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 71, in line
+    print("%-10s c=%-3d n=%-5d ok=%-5d err=%-4d %7.1f/s   ms p50 %7.1f  p95 %7.1f  p99 %7.1f  max %7.1f" % (
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+Traceback (most recent call last):
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 138, in <module>
+    main()
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 126, in main
+    line("lookup", lv, res, wall)
+  File "/home/ubuntu/ep2ep/ondemand/tests-live/scale_cp.py", line 71, in line
+    print("%-10s c=%-3d n=%-5d ok=%-5d err=%-4d %7.1f/s   ms p50 %7.1f  p95 %7.1f  p99 %7.1f  max %7.1f" % (
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe

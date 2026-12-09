@@ -1,0 +1,38 @@
+four-machine lab (dev-a, dev-b, dev-tanvi-1, dev-tanvi-2), control services on tanvi-vm
+FIRST ATTEMPT 09/12/2026 05:00 UTC, all 10 failed: the directory TLS certificate had expired on 07/12/2026 (7-day certificate)
+dev-a -> dev-tanvi-1: FAILED: {"ts":"2026-12-09T04:59:39Z","event":"failed","peer":"ep-c.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-1 -> dev-a: FAILED: {"ts":"2026-12-09T04:59:43Z","event":"failed","peer":"ep-a.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-a -> dev-tanvi-2: FAILED: {"ts":"2026-12-09T04:59:48Z","event":"failed","peer":"ep-d.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-2 -> dev-a: FAILED: {"ts":"2026-12-09T04:59:52Z","event":"failed","peer":"ep-a.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-b -> dev-tanvi-1: FAILED: {"ts":"2026-12-09T04:59:58Z","event":"failed","peer":"ep-c.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-1 -> dev-b: FAILED: {"ts":"2026-12-09T05:00:02Z","event":"failed","peer":"ep-b.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-b -> dev-tanvi-2: FAILED: {"ts":"2026-12-09T05:00:06Z","event":"failed","peer":"ep-d.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-2 -> dev-b: FAILED: {"ts":"2026-12-09T05:00:11Z","event":"failed","peer":"ep-b.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-1 -> dev-tanvi-2: FAILED: {"ts":"2026-12-09T05:00:15Z","event":"failed","peer":"ep-d.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+dev-tanvi-2 -> dev-tanvi-1: FAILED: {"ts":"2026-12-09T05:00:19Z","event":"failed","peer":"ep-c.t42.vpn.1dome","error":"<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certifica
+
+FIX: certificate reissued with the same key and issuer (825 days), signer, directory and both EPMs restarted
+
+SECOND ATTEMPT, connections on each machine before:
+dev-a: onedome-any t1-b | ESTABLISHED: 0
+dev-b: onedome-any t1-b | ESTABLISHED: 0
+dev-tanvi-1: any | ESTABLISHED: 0
+dev-tanvi-2: any | ESTABLISHED: 0
+
+10 cross openings (open time measured on the initiating machine, includes starting the connector command):
+dev-a        -> dev-tanvi-1  open 0.59 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-a        open 0.67 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-a        -> dev-tanvi-2  open 0.53 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-a        open 0.66 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-b        -> dev-tanvi-1  open 0.62 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-b        open 0.59 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-b        -> dev-tanvi-2  open 0.64 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-b        open 0.64 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-1  -> dev-tanvi-2  open 0.59 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+dev-tanvi-2  -> dev-tanvi-1  open 0.65 s on the initiator | pings 3/3 | initiator ESP 3 in / 3 out | responder ESP 3 in / 3 out
+
+connections on each machine after (identical to before):
+dev-a: onedome-any t1-b | ESTABLISHED: 0
+dev-b: onedome-any t1-b | ESTABLISHED: 0
+dev-tanvi-1: any | ESTABLISHED: 0
+dev-tanvi-2: any | ESTABLISHED: 0

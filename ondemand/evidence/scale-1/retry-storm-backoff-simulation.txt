@@ -1,0 +1,10 @@
+machine: tanvi-vm | 8 vCPU | simulation, no network
+started: 2026-12-09 05:27:20 UTC
+command: python3 ondemand/tests-live/backoff_sim.py
+outage of 60 s, 100000 endpoints
+  fixed 10 s retry (before)  requests/s: first 10 s   10000, average over the outage   10000, last 10 s of outage   10000, first 10 s after recovery   10000
+  backoff with jitter (now)  requests/s: first 10 s   12499, average over the outage    6038, last 10 s of outage    4590, first 10 s after recovery    3378
+outage of 600 s, 100000 endpoints
+  fixed 10 s retry (before)  requests/s: first 10 s   10000, average over the outage   10000, last 10 s of outage   10000, first 10 s after recovery   10000
+  backoff with jitter (now)  requests/s: first 10 s   12498, average over the outage    1166, last 10 s of outage      57, first 10 s after recovery      21
+finished: 2026-12-09 05:27:56 UTC

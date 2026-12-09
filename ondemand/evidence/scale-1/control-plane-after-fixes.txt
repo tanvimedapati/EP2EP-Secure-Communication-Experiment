@@ -1,0 +1,23 @@
+endpoints in the token file: 2001, test size n=200, 2026-12-08T06:03:52Z
+register   c=1   n=200   ok=200   err=0       83.1/s   ms p50    11.4  p95    15.1  p99    18.9  max    28.6
+register   c=8   n=200   ok=200   err=0       82.1/s   ms p50    94.5  p95   119.1  p99   126.7  max   127.3
+register   c=32  n=200   ok=200   err=0       88.2/s   ms p50   345.9  p95   423.9  p99   439.5  max   442.7
+lookup     c=1   n=2000  ok=2000  err=0       48.2/s   ms p50    19.2  p95    38.8  p99    56.8  max   158.2
+lookup     c=8   n=2000  ok=2000  err=0       76.0/s   ms p50   104.2  p95   115.3  p99   122.6  max   134.2
+lookup     c=32  n=2000  ok=2000  err=0       79.0/s   ms p50   414.2  p95   438.4  p99   454.7  max   467.2
+cert       c=1   n=100   ok=100   err=0       13.6/s   ms p50    73.2  p95    77.8  p99    96.0  max    96.0
+cert       c=8   n=100   ok=100   err=0       83.0/s   ms p50    90.4  p95   122.4  p99   152.8  max   152.8
+cert       c=32  n=100   ok=100   err=0       91.2/s   ms p50   310.9  p95   394.9  p99   398.9  max   398.9
+
+endpoints in the token file: 2001, test size n=2000, 2026-12-08T06:05:46Z
+register   c=1   n=2000  ok=2000  err=0       69.5/s   ms p50    15.0  p95    16.8  p99    19.5  max    42.2
+register   c=8   n=2000  ok=2000  err=0       78.1/s   ms p50   103.6  p95   116.8  p99   126.4  max   136.9
+register   c=32  n=2000  ok=2000  err=0       75.3/s   ms p50   427.8  p95   459.3  p99   469.8  max   476.0
+lookup     c=1   n=2000  ok=2000  err=0       28.2/s   ms p50    37.5  p95    58.6  p99    63.7  max   114.7
+lookup     c=8   n=2000  ok=2000  err=0       78.0/s   ms p50   102.9  p95   122.3  p99   134.5  max   158.4
+lookup     c=32  n=2000  ok=2000  err=0       79.6/s   ms p50   412.2  p95   435.1  p99   444.6  max   472.0
+cert       c=1   n=100   ok=100   err=0       13.9/s   ms p50    72.7  p95    78.4  p99    91.6  max    91.6
+cert       c=8   n=100   ok=100   err=0       90.0/s   ms p50    81.7  p95   117.2  p99   161.3  max   161.3
+cert       c=32  n=100   ok=100   err=0       95.1/s   ms p50   279.9  p95   345.1  p99   353.2  max   353.2
+
+done

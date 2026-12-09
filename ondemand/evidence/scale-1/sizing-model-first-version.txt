@@ -1,0 +1,30 @@
+inputs measured on one 8-vCPU VM: lookup 11.4 ms, register 6.2 ms, certificate 70.8 ms of CPU each, 462 bytes per registration
+assumed: register every 6 h, certificate renewed at 67% of a 24 h life, peak is 3x the average open rate, machines of 8 vCPU, minimum run at 70% busy, comfortable at 40%, 1 spare machine
+
+1000000 endpoints, 5 tunnel opens per endpoint per day
+  registrations 46/s | lookups 58/s average, 174/s at peak | certificates 17.4/s
+  directory (EPM) cores at peak 2.3 -> machines: minimum 2, comfortable 2
+  signer (CP) cores 1.2 -> machines: minimum 2, comfortable 2
+  state per directory copy: 0.4 GB memory, a full state write takes 5 s
+  after an outage, endpoints retrying every 10 s as now: 100000 registrations/s (620 cores); with retries spread over 10 min: 1667/s (10.3 cores)
+
+1000000 endpoints, 50 tunnel opens per endpoint per day
+  registrations 46/s | lookups 579/s average, 1736/s at peak | certificates 17.4/s
+  directory (EPM) cores at peak 20.1 -> machines: minimum 5, comfortable 8
+  signer (CP) cores 1.2 -> machines: minimum 2, comfortable 2
+  state per directory copy: 0.4 GB memory, a full state write takes 5 s
+  after an outage, endpoints retrying every 10 s as now: 100000 registrations/s (620 cores); with retries spread over 10 min: 1667/s (10.3 cores)
+
+10000000 endpoints, 5 tunnel opens per endpoint per day
+  registrations 463/s | lookups 579/s average, 1736/s at peak | certificates 173.5/s
+  directory (EPM) cores at peak 22.7 -> machines: minimum 6, comfortable 9
+  signer (CP) cores 12.3 -> machines: minimum 4, comfortable 5
+  state per directory copy: 4.3 GB memory, a full state write takes 51 s
+  after an outage, endpoints retrying every 10 s as now: 1000000 registrations/s (6200 cores); with retries spread over 10 min: 16667/s (103.3 cores)
+
+10000000 endpoints, 50 tunnel opens per endpoint per day
+  registrations 463/s | lookups 5787/s average, 17361/s at peak | certificates 173.5/s
+  directory (EPM) cores at peak 200.8 -> machines: minimum 37, comfortable 64
+  signer (CP) cores 12.3 -> machines: minimum 4, comfortable 5
+  state per directory copy: 4.3 GB memory, a full state write takes 51 s
+  after an outage, endpoints retrying every 10 s as now: 1000000 registrations/s (6200 cores); with retries spread over 10 min: 16667/s (103.3 cores)
